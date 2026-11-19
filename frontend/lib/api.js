@@ -1,4 +1,5 @@
 // API so'rovlari, sessiya tokeni, xatolar va serverdan chiqishni boshqaradi.
+import { isPagedCollection, loadCollectionPages } from './collection-pages.js';
 const TOKEN_KEY = 'nazorat-token';
 export class ApiError extends Error {
   status;
@@ -32,6 +33,10 @@ export function clearToken() {
   }
 }
 export async function api(path, options = {}) {
+  if (isPagedCollection(path, options)) return loadCollectionPages(path, options, requestApi);
+  return requestApi(path, options);
+}
+async function requestApi(path, options = {}) {
   const { token, timeoutMs = 15000, ...fetchOptions } = options;
   const headers = new Headers(fetchOptions.headers);
   if (fetchOptions.body && !(fetchOptions.body instanceof FormData) && !headers.has('Content-Type')) {

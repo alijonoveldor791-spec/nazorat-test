@@ -19,3 +19,23 @@ serverdan sahifalab olish qismi yakunlangan deb hisoblanmaydi.
 
 Tekshiruv: npm run check/build; Chrome mock API bilan 25 mavzu 10/10/5,
 sahifa almashishi, pageerror=0. Real bazaga sinov yozuvi kiritilmadi.
+
+## API sahifalari (keyingi bosqich)
+
+backend/lib/collection-page.mjs ruxsatdan keyin page/pageSize so'rovlarini
+items/total/pages javobiga aylantiradi (1-100). page yo'q bo'lsa eski massiv
+shartnomasi o'zgarmaydi. Topics/tests/classes/shared-tests/backup-archives,
+super-admin schools/shared-tests/bank-policies va public classes/tests qamralgan.
+Frontend API klienti admin/super-admin kolleksiyalarini 50 tadan ketma-ket
+oladi, event loopga navbat beradi va eski UI uchun jamlaydi. Abort signal
+va noto'g'ri sahifa javobini tekshirish bor. Natijalarning avvalgi server
+pagination oqimiga tegilmagan.
+
+Tekshiruv: 125 yozuv 3 so'rovga bo'lindi; eski massiv mosligi va xato page
+validatsiyasi, check/build va Chrome mock regressiya o'tdi. Lokal server
+qayta ochildi. Bazaga test yozuvi yo'q.
+
+Cheklov: frontend hanuz yakunda barcha metadata sahifalarini xotirada jamlaydi,
+backend xizmatlari esa ro'yxatni o'qib keyin bo'ladi. Faqat ko'rinadigan
+sahifani olish va repository cursor/index ishlashi hali yakunlanmagan.
+Bu barcha katta hajm muammolari hal bo'ldi degani emas.

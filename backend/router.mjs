@@ -1,5 +1,6 @@
 // HTTP yo\'lini tanlaydi, autentifikatsiya va xatolarni bitta joyda boshqaradi.
 import { withStorageMetrics } from './lib/storage-metrics.mjs';
+import { collectionPage } from './lib/collection-page.mjs';
 import { routes } from './routes/index.mjs';
 import { HttpError, fail, json, readJson, readForm } from './lib/http.mjs';
 import { authorize } from './services/auth-service.mjs';
@@ -76,7 +77,9 @@ async function handleRequest(request, context) {
           objectId: params.id,
           outcome: 'success',
         });
-      return value instanceof Response ? value : json(value, route.status);
+      return value instanceof Response
+        ? value
+        : json(request.method === 'GET' ? collectionPage(value, route.path, url) : value, route.status);
     }
     fail('Topilmadi.', 404);
   } catch (error) {
