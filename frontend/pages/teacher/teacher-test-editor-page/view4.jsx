@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { NumberInput } from '../../../components/ui/number-input.jsx';
 
 export function view4(scope) {
   return (
@@ -53,8 +54,7 @@ export function view4(scope) {
             </span>
           }
           {
-            <input
-              type={'number'}
+            <NumberInput
               min={0}
               max={240}
               value={scope.timeLimitMin}
@@ -74,8 +74,7 @@ export function view4(scope) {
             </span>
           }
           {
-            <input
-              type={'number'}
+            <NumberInput
               min={1}
               max={100}
               value={scope.maxAttempts}
@@ -95,8 +94,7 @@ export function view4(scope) {
             </span>
           }
           {
-            <input
-              type={'number'}
+            <NumberInput
               min={1}
               max={20}
               value={scope.violationLimit}
@@ -121,8 +119,7 @@ export function view4(scope) {
             </span>
           }
           {
-            <input
-              type={'number'}
+            <NumberInput
               min={0}
               max={200}
               value={scope.questionsPerAttempt}

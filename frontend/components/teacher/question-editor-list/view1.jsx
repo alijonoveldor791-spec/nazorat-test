@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { NumberInput } from '../../ui/number-input.jsx';
 import { Fragment } from 'react';
 import { view0 } from './view0.jsx';
 export function view1(scope) {
@@ -8,8 +9,7 @@ export function view1(scope) {
         <label className={'text-xs font-medium text-slate-700 dark:text-slate-200'}>
           {'Kenglik (px)'}
           {
-            <input
-              type={'number'}
+            <NumberInput
               min={1}
               max={1600}
               value={scope.selectedImg.width}
@@ -27,8 +27,7 @@ export function view1(scope) {
         <label className={'text-xs font-medium text-slate-700 dark:text-slate-200'}>
           {'Balandlik (px)'}
           {
-            <input
-              type={'number'}
+            <NumberInput
               min={1}
               max={1600}
               value={scope.selectedImg.height}

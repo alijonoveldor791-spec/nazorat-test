@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { NumberInput } from '../../../components/ui/number-input.jsx';
 
 export function view25(scope) {
   return (
@@ -7,8 +8,7 @@ export function view25(scope) {
         <label className={'block space-y-1.5'}>
           {<span className={'text-sm font-medium'}>{'Vaqt (daqiqa)'}</span>}
           {
-            <input
-              type={'number'}
+            <NumberInput
               min={0}
               max={240}
               value={scope.pubTime}
@@ -24,8 +24,7 @@ export function view25(scope) {
         <label className={'block space-y-1.5'}>
           {<span className={'text-sm font-medium'}>{'Urinishlar'}</span>}
           {
-            <input
-              type={'number'}
+            <NumberInput
               min={1}
               max={100}
               value={scope.pubAttempts}

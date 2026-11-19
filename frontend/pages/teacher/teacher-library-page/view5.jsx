@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { NumberInput } from '../../../components/ui/number-input.jsx';
 
 import { Minus, Plus } from '../../../components/icons.js';
 export function view5(scope, t, amt) {
@@ -22,8 +23,7 @@ export function view5(scope, t, amt) {
         </button>
       }
       {
-        <input
-          type={'number'}
+        <NumberInput
           min={1}
           max={Math.min(200, t.count)}
           value={amt}

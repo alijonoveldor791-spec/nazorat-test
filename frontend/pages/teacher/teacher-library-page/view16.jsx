@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { NumberInput } from '../../../components/ui/number-input.jsx';
 
 export function view16(scope) {
   return (
@@ -11,8 +12,7 @@ export function view16(scope) {
             </span>
           }
           {
-            <input
-              type={'number'}
+            <NumberInput
               min={1}
               max={200}
               value={scope.promptCount}
