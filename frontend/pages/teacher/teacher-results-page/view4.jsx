@@ -1,0 +1,40 @@
+// Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+
+import { formatDateTime, percent, resultScore } from '../../../lib/format.js';
+import { view3 } from './view3.jsx';
+import { statusLabel } from './result-status.js';
+export function view4(scope, r, index) {
+  return (
+    <tr key={r.id} className={'hover:bg-slate-50/70 dark:hover:bg-slate-800/40'}>
+      {<td className={'px-4 py-3'}>{(scope.page - 1) * 20 + index + 1}</td>}
+      {
+        <td className={'px-4 py-3 font-medium text-slate-900 dark:text-white'}>
+          {r.surname} {r.name}
+        </td>
+      }
+      {<td className={'px-4 py-3 text-slate-600 dark:text-slate-300'}>{r.grade}</td>}
+      {
+        <td className={'px-4 py-3 max-w-[220px] truncate text-slate-700 dark:text-slate-200'}>
+          {r.testTitle}
+        </td>
+      }
+      {
+        <td className={'px-4 py-3 text-right tabular-nums text-slate-800 dark:text-slate-200'}>
+          {r.hasResult === false ? '—' : resultScore(r)}
+        </td>
+      }
+      {
+        <td className={'px-4 py-3 text-right tabular-nums font-semibold text-slate-900 dark:text-white'}>
+          {r.hasResult === false ? '—' : `${percent(r)}%`}
+        </td>
+      }
+      {
+        <td className={'px-4 py-3 text-xs text-slate-500 whitespace-nowrap dark:text-slate-400'}>
+          {r.time ? formatDateTime(r.time) : '—'}
+        </td>
+      }
+      {<td className={'px-4 py-3'}>{<span className={'results-status'}>{statusLabel(r)}</span>}</td>}
+      {r.hasResult === false ? <td className={'px-4 py-3 no-print'}>{'—'}</td> : view3(scope, r)}
+    </tr>
+  );
+}

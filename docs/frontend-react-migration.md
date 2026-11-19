@@ -116,7 +116,7 @@ public/app/                # Faqat generatsiya qilingan React bundle/chunklar
 - [x] A. Boshlang'ich holat: git status, HEAD va backend fayllari baseline'ini qayd et.
   Mavjud sahifalar, API chaqiruvlari, storage kalitlari va amallar ro'yxatini tuz.
   Alohida migratsiya branchida ishlashni boshlagin; bazaga yozadigan audit ishga tushirma.
-- [ ] B. React/Vite asosi: qoidalar, JSX check, build, HTML kirishlari va routing.
+- [x] B. React/Vite asosi: qoidalar, JSX check, build, HTML kirishlari va routing.
   Avval bitta oddiy sahifa va chuqur URL refreshini ishlatib ko'r.
 - [ ] C. Umumiy UI: layout, navbar/sidebar, modal, toast, loading, tema,
   parol ko'rsatish, safe content, SVG ikonlar va mobil ko'rinish.
@@ -202,3 +202,5 @@ backend diff natijasi, commitlar va qolgan cheklovlarni ko'rsat.
 - 2026-11-19: migration/react-frontend branchi ochildi. Boshlang'ich HEAD: `9db3663f9a7eeaf3da1ba302803ecbd8375335f0`; ishchi daraxt toza edi. Backend SHA-256 baseline, API va storage/oqim inventarlari Gitdan chiqarilgan `.local/react-migration/` ichida. 16 HTML kirishi sanaldi. Boshlang'ich `npm run check` va `npm run build` o'tdi (build hozir faqat check). Backend va baza o'zgartirilmadi. A bosqichidagi amallar inventarining qo'lda tahlili tugamagan; B?I bajarilmagan. Qabul mezonlari tasdiqlanmagan.
 
 - 2026-11-19 A: API/storage/sahifa/amallar inventari `implementation/react-migration-baseline.md` ga yozildi.
+
+- 2026-11-19 B: React 19.3.1, Router 7.18.6, Vite 8.3.8 locklandi; JSX manbalari frontend/ ga ko'chirildi. 16 HTML umumiy /app/main.js ga ulandi; lazy route chunklar, eski aliaslar va query saqlandi. Chrome smoke: bosh sahifa, kodli kirish, eski testlar, ikkala login aliasi, ruxsatsiz kabinet redirectlari, bo'sh test/natija redirectlari; pageerror yo'q. Build/check o'tdi. Qolgan bosqichlarda amallar tekshiriladi.

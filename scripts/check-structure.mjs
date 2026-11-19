@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { resolve, relative, dirname, extname, basename, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkFrontendBuild } from './check-frontend-build.mjs';
 
 const ROOT = process.argv[2]
   ? resolve(process.argv[2])
@@ -18,14 +19,26 @@ const IGNORED = new Set([
   'playwright-report',
   'vendor',
 ]);
-const TEXT_EXTENSIONS = new Set(['.js', '.mjs', '.html', '.css', '.json', '.md', '.toml', '.txt', '.svg']);
-const CODE_EXTENSIONS = new Set(['.js', '.mjs', '.html', '.css']);
+const TEXT_EXTENSIONS = new Set([
+  '.js',
+  '.jsx',
+  '.mjs',
+  '.html',
+  '.css',
+  '.json',
+  '.md',
+  '.toml',
+  '.txt',
+  '.svg',
+]);
+const CODE_EXTENSIONS = new Set(['.js', '.jsx', '.mjs', '.html', '.css']);
 const errors = [],
   measured = [];
 
+const fullApp = (folder, name) => resolve(folder, name) === resolve(PUBLIC_ROOT, 'app');
 function files(folder) {
   return readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
-    if (IGNORED.has(entry.name) || entry.name.startsWith('.env')) return [];
+    if (fullApp(folder, entry.name) || IGNORED.has(entry.name) || entry.name.startsWith('.env')) return [];
     const full = resolve(folder, entry.name);
     return entry.isDirectory() ? files(full) : [full];
   });
@@ -68,10 +81,10 @@ for (const file of files(ROOT)) {
   if (lines > 250) report(file, `${lines} qator (chegara 250)`);
   if (
     CODE_EXTENSIONS.has(extension) &&
-    !/^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.test)?\.(?:js|mjs|html|css)$/.test(basename(file))
+    !/^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.test)?\.(?:js|jsx|mjs|html|css)$/.test(basename(file))
   )
     report(file, 'fayl nomi kichik harf va defis bilan yozilsin');
-  if (['.js', '.mjs', '.css'].includes(extension) && !/^\s*(?:\/\/|\/\*)/.test(source))
+  if (['.js', '.jsx', '.mjs', '.css'].includes(extension) && !/^\s*(?:\/\/|\/\*)/.test(source))
     report(file, "boshida qisqa izoh yo'q");
   if (extension === '.html') {
     if (/<script\b(?![^>]*\bsrc\s*=)[^>]*>/i.test(source)) report(file, 'src siz inline script');
@@ -92,6 +105,19 @@ for (const file of files(ROOT)) {
     report(file, 'service pastki Blobs adapterini bevosita chaqirmasin');
   if (name === 'netlify/functions/api.mjs' && lines > 20)
     report(file, 'API kirish nuqtasi 20 qatordan oshmasin');
+  if (name.startsWith('frontend/')) {
+    if (source.includes('aiken-parser') || /(?:server\/|@netlify\/blobs|process\.env)/.test(source))
+      report(file, 'frontend server sirlariga yoki parseriga boglanmasin');
+    for (const match of source.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)['"]([^'"\r\n]+)['"]/g)) {
+      if (match[1].startsWith('.') && !existsSync(resolve(dirname(file), match[1])))
+        report(file, `frontend import topilmadi: ${match[1]}`);
+      else if (
+        !match[1].startsWith('.') &&
+        !['react', 'react-dom/client', 'react-router-dom'].includes(match[1])
+      )
+        report(file, `ruxsatsiz frontend paketi: ${match[1]}`);
+    }
+  }
   if (!name.startsWith('public/')) continue;
   if (extension === '.html' || extension === '.js') {
     for (const match of source.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/g))
@@ -111,6 +137,7 @@ for (const file of files(ROOT)) {
       checkReference(file, match[1]);
 }
 
+checkFrontendBuild(ROOT, report);
 measured.sort((a, b) => b.lines - a.lines || a.file.localeCompare(b.file));
 if (errors.length) {
   console.error(errors.join('\n'));

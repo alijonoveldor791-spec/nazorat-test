@@ -1,0 +1,23 @@
+// Mahalliy Lucide SVG belgisi; ISC litsenziyasi (assets/lucide-license.txt).
+
+export function Maximize2(props) {
+  return (
+    <svg
+      xmlns={'http://www.w3.org/2000/svg'}
+      width={24}
+      height={24}
+      viewBox={'0 0 24 24'}
+      fill={'none'}
+      stroke={'currentColor'}
+      stroke-width={2}
+      stroke-linecap={'round'}
+      stroke-linejoin={'round'}
+      aria-hidden={'true'}
+      {...props}
+      dangerouslySetInnerHTML={{
+        __html:
+          '<path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path>',
+      }}
+    />
+  );
+}
