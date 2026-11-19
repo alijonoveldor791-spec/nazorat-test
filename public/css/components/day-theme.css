@@ -1,0 +1,28 @@
+﻿/* Kunduzgi ekranda oq yuzalarni yumshoq neytral tuslarga almashtiradi. */
+@media screen {
+  :root:not(.dark) {
+    --color-slate-50: #e8eceb;
+    --color-slate-100: #e0e6e4;
+    --color-slate-200: #ccd5d2;
+    --day-surface: #f0f3ef;
+    color-scheme: light;
+  }
+  :root:not(.dark) .bg-white,
+  :root:not(.dark) .rich-editor,
+  :root:not(.dark) .page-progress-message,
+  :root:not(.dark) .results-stat,
+  :root:not(.dark) .results-recent {
+    background-color: var(--day-surface);
+  }
+  :root:not(.dark) .bg-white\/90 {
+    background-color: rgb(240 243 239 / 90%);
+  }
+  :root:not(.dark) .bg-white\/95 {
+    background-color: rgb(240 243 239 / 95%);
+  }
+  @media (hover: hover) {
+    :root:not(.dark) .hover\:bg-white:hover {
+      background-color: var(--day-surface);
+    }
+  }
+}

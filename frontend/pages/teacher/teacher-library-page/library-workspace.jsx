@@ -1,0 +1,106 @@
+﻿// Savollar bazasining tablari va chorak tanlovini URL parametrlari bilan boshqaradi.
+import { useEffect } from 'react';
+import { useSearchParams } from '../../../lib/navigation.js';
+import { libraryStatistics } from '../../../lib/library-statistics.js';
+import { LibraryOverview } from './library-overview.jsx';
+import { LibraryBreakdown } from './library-breakdown.jsx';
+import { LoadingState } from '../../../components/ui/loading-state.jsx';
+import { view4 } from './view4.jsx';
+import { view7 } from './view7.jsx';
+import { view12 } from './view12.jsx';
+import { view14 } from './view14.jsx';
+export function LibraryWorkspace({ scope }) {
+  const [params, setParams] = useSearchParams();
+  const stats = libraryStatistics(scope.topics, scope.tests);
+  const tab = ['tests', 'quarters', 'bank'].includes(params.get('tab')) ? params.get('tab') : 'tests';
+  const requested = params.get('quarter');
+  const quarter =
+    requested !== null && ['0', '1', '2', '3', '4'].includes(requested)
+      ? Number(requested)
+      : (stats.quarters.find((row) => row.subjects.length)?.quarter ?? 1);
+  useEffect(() => {
+    if (tab === 'quarters') scope.setQuarterFilter(quarter ? String(quarter) : '');
+  }, [tab, quarter]);
+  const update = (changes) => {
+    const next = new URLSearchParams(params);
+    for (const [key, value] of Object.entries(changes)) next.set(key, String(value));
+    setParams(next, { replace: true });
+  };
+  return (
+    <div className="space-y-6">
+      <LibraryOverview topics={scope.topics} tests={scope.tests} loading={scope.loading} compact />
+      <nav className="library-main-tabs" aria-label="Savollar bazasi bo'limlari">
+        {[
+          ['tests', 'Saqlangan testlar', scope.tests.length],
+          ['quarters', 'Choraklar va fanlar bazasi', stats.total.questions],
+          [
+            'bank',
+            `${scope.bankAccess.permissions?.view ? '' : '🔒 '}Umumiy tayyor test banki`,
+            scope.sharedTests.length,
+          ],
+        ].map(([key, label, count]) => (
+          <button
+            type="button"
+            key={key}
+            aria-current={tab === key ? 'page' : undefined}
+            onClick={() => update({ tab: key })}
+          >
+            {label} <span>{count}</span>
+          </button>
+        ))}
+      </nav>
+      {scope.loading ? (
+        <LoadingState />
+      ) : tab === 'tests' ? (
+        view12(scope)
+      ) : tab === 'bank' ? (
+        view14(scope)
+      ) : (
+        <div className="space-y-6">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            Bir necha chorakdan tuzilgan test tegishli choraklarda ko'rsatiladi, jami hisobda bir marta
+            sanaladi.
+          </p>
+          <div className="library-quarter-tabs" aria-label="Chorak tanlash">
+            {stats.quarters.map((row) => (
+              <button
+                type="button"
+                key={row.quarter}
+                aria-pressed={quarter === row.quarter}
+                onClick={() => {
+                  update({ quarter: row.quarter });
+                  scope.setQuarterFilter(row.quarter ? String(row.quarter) : '');
+                }}
+              >
+                {row.quarter ? `${row.quarter}-chorak` : 'Choragi belgilanmagan'}{' '}
+                <span>
+                  {row.questions} savol · {row.tests} test
+                </span>
+              </button>
+            ))}
+          </div>
+          {stats.quarters.find((row) => row.quarter === quarter)?.subjects.length ? (
+            <LibraryBreakdown quarters={stats.quarters.filter((row) => row.quarter === quarter)} />
+          ) : (
+            <div className="library-empty">
+              Bu chorakda hozircha mavzu yoki testlar yo'q.
+              <button
+                type="button"
+                onClick={() => {
+                  scope.setNtQuarter(quarter || 1);
+                  scope.setNewTopicOpen(true);
+                }}
+              >
+                + Mavzu qo'shish
+              </button>
+            </div>
+          )}
+          <div className="grid gap-6 lg:grid-cols-12">
+            {view4(scope)}
+            <aside className="lg:col-span-5">{view7(scope)}</aside>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

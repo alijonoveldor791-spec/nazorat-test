@@ -35,9 +35,13 @@ export function view14(scope) {
         </div>
       }
       {!scope.bankAccess.permissions?.view ? (
-        <p className={'text-sm text-slate-500 dark:text-slate-400'}>
-          {'Joriy tarifingizda umumiy bank yopiq.'}
-        </p>
+        <div className="library-empty">
+          <h3>Umumiy bank yopiq</h3>
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+            Joriy tarifingizda umumiy bank yopiq. Kirishni ochish uchun maktabingiz bosh adminiga murojaat
+            qiling.
+          </p>
+        </div>
       ) : (
         <div className={'grid gap-3 md:grid-cols-2'}>
           {scope.sharedTests

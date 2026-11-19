@@ -26,7 +26,7 @@ export function view12(scope) {
       }
       {scope.pagedSavedTests.length === 0 ? (
         <EmptyState
-          title={'Saqlangan test topilmadi'}
+          title={"So'rovingiz bo'yicha test topilmadi"}
           description={"Mavzulardan test qoralamasini tuzing yoki qidiruvni o'zgartiring."}
         />
       ) : (
@@ -38,7 +38,7 @@ export function view12(scope) {
             return (
               <article
                 key={t.id}
-                className={'rounded-xl border border-slate-200 p-4 space-y-3 dark:border-slate-800'}
+                className={'rounded-xl border border-slate-200 p-4 library-test-card dark:border-slate-800'}
               >
                 {
                   <div className={'flex flex-wrap items-start justify-between gap-2'}>
@@ -50,6 +50,18 @@ export function view12(scope) {
             );
           })}
         </div>
+      )}
+      {!scope.filteredSavedTests.length && (
+        <button
+          type="button"
+          onClick={() => {
+            scope.setTestQuery('');
+            scope.setTestStatusTab(0);
+            scope.setTestPage(1);
+          }}
+        >
+          Filtrni tozalash
+        </button>
       )}
       {scope.filteredSavedTests.length > 0 && (
         <div

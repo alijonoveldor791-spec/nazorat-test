@@ -1,0 +1,7 @@
+/* Test va kabinet konteynerlarini mavjud maydonning 95 foizida markazlaydi. */
+.workspace-container {
+  width: 95%;
+  max-width: none;
+  margin-inline: auto;
+  min-width: 0;
+}

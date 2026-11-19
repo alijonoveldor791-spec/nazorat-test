@@ -1,0 +1,83 @@
+﻿/* Baza statistikasida umumiy ustunlar, chorak guruhlari va mavzu tafsilotlarini tekislaydi. */
+.library-breakdown-scroll {
+  overflow-x: auto;
+}
+.library-breakdown table {
+  width: 100%;
+  min-width: 560px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.library-breakdown th,
+.library-breakdown td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #d6deda;
+  text-align: right;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+.library-breakdown th:first-child {
+  width: 48%;
+  text-align: left;
+}
+.library-breakdown thead th {
+  color: #526375;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.library-breakdown tbody th {
+  font-weight: 500;
+}
+.library-quarter-row {
+  background: #e0e6e4;
+  font-weight: 700;
+}
+.library-quarter-row th {
+  font-weight: 700;
+}
+.library-quarter-row th > span {
+  display: inline-block;
+  margin-left: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #526375;
+}
+.library-subject-name {
+  display: block;
+  padding-left: 0.75rem;
+}
+.library-breakdown details {
+  margin: 0.4rem 0 0 0.75rem;
+  color: #526375;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+.library-breakdown summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.library-breakdown summary:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+.library-breakdown ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1rem;
+  list-style: disc;
+}
+.library-breakdown li + li {
+  margin-top: 0.35rem;
+}
+.dark .library-breakdown th,
+.dark .library-breakdown td {
+  border-color: #29384d;
+}
+.dark .library-quarter-row {
+  background: #172338;
+}
+.dark .library-breakdown thead th,
+.dark .library-quarter-row th > span,
+.dark .library-breakdown details {
+  color: #a6b6ca;
+}

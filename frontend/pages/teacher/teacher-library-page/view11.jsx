@@ -17,13 +17,14 @@ export function view11(scope) {
           }
         >
           {<option value={4}>{'4 ta'}</option>}
-          {<option value={8}>{'8 ta'}</option>}
+          {<option value={10}>{'10 ta'}</option>}
           {<option value={20}>{'20 ta'}</option>}
         </select>
       }
       {
         <button
           type={'button'}
+          aria-label={'Oldingi sahifa'}
           disabled={scope.currentSavedPage <= 1}
           onClick={() => scope.setTestPage((p) => Math.max(1, p - 1))}
           className={'rounded-lg border border-slate-200 p-1.5 disabled:opacity-40 dark:border-slate-700'}
@@ -34,6 +35,7 @@ export function view11(scope) {
       {
         <button
           type={'button'}
+          aria-label={'Keyingi sahifa'}
           disabled={scope.currentSavedPage >= scope.savedPages}
           onClick={() => scope.setTestPage((p) => Math.min(scope.savedPages, p + 1))}
           className={'rounded-lg border border-slate-200 p-1.5 disabled:opacity-40 dark:border-slate-700'}

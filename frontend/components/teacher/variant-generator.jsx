@@ -1,4 +1,5 @@
 ﻿// Variant miqdorini kiritadi va bir generatsiyaga mos Word/Excel fayllarini yuklaydi.
+import { NumberInput } from '../ui/number-input.jsx';
 import { useState, useRef, useEffect } from 'react';
 import { unzipSync } from 'fflate';
 import { Modal } from '../ui/modal.jsx';
@@ -56,7 +57,7 @@ export function VariantGenerator({ testId, disabled = false }) {
         onClick={() => setOpen(true)}
         className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold dark:border-slate-700"
       >
-        Variantlar generatori
+        Variantlar
       </button>
       <Modal
         open={open}
@@ -67,8 +68,7 @@ export function VariantGenerator({ testId, disabled = false }) {
         <form onSubmit={generate} className="space-y-4">
           <label className="block space-y-2">
             <span>Variantlar soni (1-30)</span>
-            <input
-              type="number"
+            <NumberInput
               min={1}
               max={30}
               required

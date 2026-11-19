@@ -1,40 +1,39 @@
-// Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
-
+﻿// Test metama'lumotlari, nusxalanadigan kod va mavzu belgilarini ko'rsatadi.
 export function view9(scope, i, t, qCount, own) {
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(t.testCode.value);
+      scope.toast('Nusxa olindi.');
+    } catch {
+      scope.toast("Kodni nusxalab bo'lmadi.", true);
+    }
+  };
   return (
-    <div>
-      {
-        <div className={'flex items-center gap-2 text-xs'}>
-          {
-            <span className={'font-mono text-slate-400'}>
-              {String((scope.currentSavedPage - 1) * scope.testPageSize + i + 1).padStart(2, '0')}
-              {'.'}
+    <div className="library-card-info">
+      <div className="library-card-meta">
+        <span>#{String((scope.currentSavedPage - 1) * scope.testPageSize + i + 1).padStart(2, '0')}</span>
+        <span className={t.active ? 'library-badge-active' : 'library-badge-draft'}>
+          {t.active ? 'Faol' : 'Qoralama'}
+        </span>
+        {t.testCode?.value && (
+          <button type="button" onClick={copy} aria-label={`Kodni nusxalash: ${t.testCode.value}`}>
+            Kod: {t.testCode.value}
+          </button>
+        )}
+      </div>
+      <h3 className="mt-1 text-base font-bold">{t.title}</h3>
+      <div className="library-tags">
+        <span>{qCount} savol</span>
+        {t.composition?.topics?.length ? (
+          t.composition.topics.map((topic) => (
+            <span key={topic.id}>
+              {topic.name} ({topic.count})
             </span>
-          }
-          {
-            <span
-              className={`font-semibold ${t.active ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}`}
-            >
-              {t.active ? 'Faol' : 'Qoralama'}
-            </span>
-          }
-          {t.testCode?.value && (
-            <span className={'font-mono text-slate-700 dark:text-slate-200'}>
-              {'\u00B7 Kod: '}
-              {t.testCode.value}
-            </span>
-          )}
-        </div>
-      }
-      {<h3 className={'mt-1 font-display text-base font-bold text-slate-900 dark:text-white'}>{t.title}</h3>}
-      {
-        <p className={'text-xs text-slate-500 dark:text-slate-400'}>
-          {qCount}
-          {' savol \u00B7'} {t.libraryQuarters?.length ? `${t.libraryQuarters.join(', ')}-chorak · ` : ''}
-          {t.composition?.topics?.map((v) => `${v.name} (${v.count})`).join(', ') ||
-            (own ? 'Maktab testi' : 'Umumiy bank nusxasi')}
-        </p>
-      }
+          ))
+        ) : (
+          <span>{own ? 'Maktab testi' : 'Umumiy bank nusxasi'}</span>
+        )}
+      </div>
     </div>
   );
 }

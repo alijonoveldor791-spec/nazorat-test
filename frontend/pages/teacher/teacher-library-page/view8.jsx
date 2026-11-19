@@ -33,7 +33,11 @@ export function view8(scope) {
               }}
               className={`rounded-lg px-2.5 py-1 text-xs font-medium ${scope.testStatusTab === idx ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-800 dark:text-white' : 'text-slate-600 dark:text-slate-400'}`}
             >
-              {label}
+              {label} (
+              {idx === 0
+                ? scope.tests.length
+                : scope.tests.filter((test) => (idx === 2 ? test.active : !test.active)).length}
+              )
             </button>
           ))}
         </div>

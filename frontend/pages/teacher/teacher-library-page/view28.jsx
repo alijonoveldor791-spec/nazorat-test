@@ -1,13 +1,9 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { LibraryWorkspace } from './library-workspace.jsx';
 import { Fragment } from 'react';
 import { Plus, RefreshCw } from '../../../components/icons.js';
 import { AdminShell } from '../../../components/layout/admin-shell.js';
 import { ConfirmDialog, Modal } from '../../../components/ui/modal.jsx';
-import { view0 } from './view0.jsx';
-import { view4 } from './view4.jsx';
-import { view7 } from './view7.jsx';
-import { view12 } from './view12.jsx';
-import { view14 } from './view14.jsx';
 import { view15 } from './view15.jsx';
 import { view17 } from './view17.jsx';
 import { view20 } from './view20.jsx';
@@ -20,18 +16,19 @@ export function view28(scope) {
     <AdminShell
       session={scope.session}
       title={'Savollar bazasi'}
-      subtitle={'Maktab mavzulari, chorak test qoralamalari va umumiy tayyor bank.'}
+      subtitle={'Maktab mavzulari, chorak testlari va tayyor bankni boshqarish.'}
       actions={
         <div className={'flex flex-wrap items-center gap-2'}>
           {
             <button
               type={'button'}
               onClick={scope.loadData}
+              disabled={scope.loading}
               className={
                 'inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
               }
             >
-              {<RefreshCw className={'h-3.5 w-3.5'} />}
+              {<RefreshCw className={scope.loading ? 'h-3.5 w-3.5 animate-spin' : 'h-3.5 w-3.5'} />}
               {<span>{'Yangilash'}</span>}
             </button>
           }
@@ -50,19 +47,7 @@ export function view28(scope) {
         </div>
       }
     >
-      {
-        <div className={'space-y-6'}>
-          {view0(scope)}
-          {
-            <div className={'grid gap-6 lg:grid-cols-12'}>
-              {view4(scope)}
-              {<aside className={'lg:col-span-5'}>{view7(scope)}</aside>}
-            </div>
-          }
-          {view12(scope)}
-          {view14(scope)}
-        </div>
-      }
+      <LibraryWorkspace scope={scope} />
       {
         <Modal
           open={scope.newTopicOpen}
@@ -114,6 +99,7 @@ export function view28(scope) {
           open={Boolean(scope.draft)}
           onClose={() => scope.setDraft(null)}
           title={'Test qoralamasi'}
+          subtitle={`Jami ${scope.draft?.questions.length ?? 0} ta savol`}
           size={'lg'}
           footer={
             <Fragment>
