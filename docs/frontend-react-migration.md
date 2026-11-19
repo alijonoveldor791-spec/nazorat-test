@@ -211,3 +211,5 @@ backend diff natijasi, commitlar va qolgan cheklovlarni ko'rsat.
 
 - 2026-11-19 E (davom etmoqda): Haqiqiy lokal UI orqali mavzu yaratish, Word preview/import, tanlash/kvota, chorak qoralamasi tuzish/saqlash va chorak filtri tekshirildi; pageerror=0. Umumiy bank va eksport tekshiruvi qolgan.
 - 2026-11-19 F (davom etmoqda): Namuna DOCX -> preview -> rasm kengligi 240px -> Enter (submit yo'q) -> Ctrl+Z/Y -> saqlash -> qayta ochish o'tdi. Backenddagi savolda asl MathML, jadval, rasm va answer=1 saqlandi; data-editor/SVG/MathJax wrapper yo'q. 90 savolli DTM va boshqa savol bilan regressiya tekshiruvi qolgan.
+
+- 2026-11-19 G/H (davom etmoqda): Haqiqiy lokal backendda start->draft->refresh->submit->natija o'tdi; startda hujjat saqlandi. Natija tafsiloti, XLSX/CSV/Word download va print chaqiruvi o'tdi. To'liq dalillar va tasdiqlanmagan mezonlar `implementation/react-migration-validation.md` da; E?I yakunlangan deb belgilanmagan. README build/dev buyruqlari yangilandi.

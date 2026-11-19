@@ -1,8 +1,8 @@
 # Nazorat
 
-2026-11-18: frontend oddiy HTML, CSS va JavaScript ES modullarida ishlaydi. React, React Router, Tailwind, Vite va TypeScript bog'liqliklari olib tashlandi; joriy sahifalar maketi saqlandi. Faqat `public/` tarqatiladi. [Ko'chirish hisoboti](docs/implementation/native-frontend.md).
+Frontend React/JSX va React Router'da; Vite faqat public/app/ bundlelarini yaratadi. Mavjud CSS/assets/vendor saqlanadi. Jarayon: [React migratsiyasi](docs/frontend-react-migration.md); [tekshiruvlar va qolgan mezonlar](docs/implementation/react-migration-validation.md).
 
-Lokal ishga tushirish: `npm install`, `npm run dev`, so'ng `http://localhost:3000`. `npm run check` va `npm run build` faqat tekshiradi; kompilyatsiya kerak emas. Netlify build: `npm run build`, publish: `public`, functions: `netlify/functions`.
+Lokal ishga tushirish: `npm install`, `npm run build`, `npm run dev`, so'ng `http://localhost:3000`. Frontend o'zgarishlarini kuzatish uchun ikkinchi terminalda `npm run dev:frontend`. `npm run check` tuzilma va build manifestini tekshiradi; `npm run build` Vite bundle yaratib check bajaradi. Netlify publish: `public`, functions: `netlify/functions`.
 
 Mahsulot qoidalarining joriy asosi: [1-bosqich](docs/requirements/product-rules.md), [kod dalillari](docs/requirements/product-evidence.md), [vakolatlar](docs/requirements/roles.md), [ochiq qarorlar va 2-bosqich](docs/requirements/product-decisions.md). Holat: **tahlil va hujjatlar tayyor, qarorlar kutilmoqda** (2026-11-03). Talab va tavsiya amalda bajarilgan imkoniyatdan ajratilgan.
 
