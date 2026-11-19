@@ -25,3 +25,14 @@ clipboard, qidiruv/reset, Escape va 375/768/1280 overflow yo'qligi,
 pageerror=0. Bu real backend CRUD sinovi deb hisoblanmaydi; oldingi amallar
 mavjud handlerlarga ulangan. Production/lokal bazaga sinov yozuvi kiritilmadi.
 npm run check va npm run build o'tdi.
+
+## Fan tanlash va barcha choraklar
+
+Mavjud fanlar topics/tests metadatasidan takrorsiz olinadi; yangi mavzuda fan
+tanlanadi yoki yangi nom kiritiladi. Birinchi mavzu saqlanganda yangi fan
+keyingi ro'yxatlarda chiqadi. Nom registr/probel bo'yicha mavjud fanga moslansa
+uning asl yozilishi yuboriladi. Saqlangan testlar va mavzular fan bo'yicha
+filtrlanadi. quarter=all barcha choraklarni ochadi; tanlov refreshda saqlanadi.
+Turli choraklardan bir sinf/fan mavzularini tanlash saqlangan. UI mock Chrome
+sinovida mavjud/yangi fan, ikki chorak mavzusini birga tanlash, qoralama
+tugmasi faolligi va all-query refresh tekshirildi. check/build o'tdi.

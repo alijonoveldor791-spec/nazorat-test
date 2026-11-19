@@ -1,8 +1,25 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
 
+import { subjectOptions } from '../../../lib/subject-options.js';
 export function view8(scope) {
   return (
     <div className={'flex flex-wrap items-center gap-2.5'}>
+      <select
+        aria-label="Test fani"
+        value={scope.subjectFilter}
+        onChange={(e) => {
+          scope.setSubjectFilter(e.target.value);
+          scope.setTestPage(1);
+        }}
+        className="rounded-xl border border-slate-200 px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-950"
+      >
+        <option value="">Barcha fanlar</option>
+        {subjectOptions(scope.topics, scope.tests).map((subject) => (
+          <option key={subject} value={subject}>
+            {subject}
+          </option>
+        ))}
+      </select>
       {
         <input
           type={'search'}

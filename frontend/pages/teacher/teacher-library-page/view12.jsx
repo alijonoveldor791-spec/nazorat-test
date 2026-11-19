@@ -56,6 +56,7 @@ export function view12(scope) {
           type="button"
           onClick={() => {
             scope.setTestQuery('');
+            scope.setSubjectFilter('');
             scope.setTestStatusTab(0);
             scope.setTestPage(1);
           }}

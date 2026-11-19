@@ -1,4 +1,5 @@
 // Sahifaning holati, hodisalari yoki natijaviy ko'rinishini tayyorlaydi.
+import { subjectOptions, subjectKey } from '../../../lib/subject-options.js';
 import { ApiError, adminApi, adminPost } from '../../../lib/api.js';
 export function usePart2(scope) {
   scope.handleCreateTopic = async (e) => {
@@ -6,13 +7,16 @@ export function usePart2(scope) {
     try {
       await adminPost('topics', {
         grade: scope.ntGrade.trim(),
-        subject: scope.ntSubject.trim(),
+        subject:
+          subjectOptions(scope.topics, scope.tests).find(
+            (label) => subjectKey(label) === subjectKey(scope.ntSubject)
+          ) || scope.ntSubject.trim().replace(/\s+/g, ' '),
         quarter: scope.ntQuarter,
         name: scope.ntName.trim(),
       });
       scope.setNewTopicOpen(false);
       scope.setNtGrade('');
-      scope.setNtSubject('');
+
       scope.setNtName('');
       scope.toast('Mavzu yaratildi.');
       await scope.loadData();

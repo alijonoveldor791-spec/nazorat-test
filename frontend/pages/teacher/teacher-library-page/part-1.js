@@ -47,7 +47,7 @@ export function usePart1(scope) {
     return scope.topics.filter(
       (t) =>
         (!g || t.grade.toLowerCase() === g) &&
-        (!s || t.subject.toLowerCase().includes(s)) &&
+        (!s || t.subject.toLowerCase().trim() === s) &&
         (!scope.quarterFilter || t.quarter === Number(scope.quarterFilter)) &&
         t.name.toLowerCase().includes(q)
     );
@@ -79,9 +79,11 @@ export function usePart1(scope) {
     return scope.tests.filter(
       (t) =>
         `${t.title} ${t.testCode?.value || ''}`.toLowerCase().includes(q) &&
+        (!scope.subjectFilter ||
+          t.subject?.trim().toLowerCase() === scope.subjectFilter.trim().toLowerCase()) &&
         (!scope.testStatusTab || (scope.testStatusTab === 2 ? Boolean(t.active) : !t.active))
     );
-  }, [scope.tests, scope.testQuery, scope.testStatusTab]);
+  }, [scope.tests, scope.testQuery, scope.testStatusTab, scope.subjectFilter]);
   scope.savedPages = Math.max(1, Math.ceil(scope.filteredSavedTests.length / scope.testPageSize));
   scope.currentSavedPage = Math.min(scope.testPage, scope.savedPages);
   scope.pagedSavedTests = scope.filteredSavedTests.slice(

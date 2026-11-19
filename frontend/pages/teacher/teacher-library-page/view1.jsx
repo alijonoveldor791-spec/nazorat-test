@@ -1,5 +1,6 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
 
+import { subjectOptions } from '../../../lib/subject-options.js';
 import { Search } from '../../../components/icons.js';
 export function view1(scope) {
   return (
@@ -20,18 +21,19 @@ export function view1(scope) {
           }
         />
       }
-      {
-        <input
-          type={'text'}
-          value={scope.subjectFilter}
-          onChange={(e) => scope.setSubjectFilter(e.target.value)}
-          placeholder={'Fan...'}
-          aria-label={'Fan filtri'}
-          className={
-            'rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white'
-          }
-        />
-      }
+      <select
+        value={scope.subjectFilter}
+        onChange={(e) => scope.setSubjectFilter(e.target.value)}
+        aria-label="Fan filtri"
+        className="rounded-xl border border-slate-200 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+      >
+        <option value="">Barcha fanlar</option>
+        {subjectOptions(scope.topics, scope.tests).map((subject) => (
+          <option key={subject} value={subject}>
+            {subject}
+          </option>
+        ))}
+      </select>
       {
         <select
           value={scope.quarterFilter}

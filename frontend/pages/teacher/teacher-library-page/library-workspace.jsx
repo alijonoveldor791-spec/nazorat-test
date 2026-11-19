@@ -15,17 +15,20 @@ export function LibraryWorkspace({ scope }) {
   const tab = ['tests', 'quarters', 'bank'].includes(params.get('tab')) ? params.get('tab') : 'tests';
   const requested = params.get('quarter');
   const quarter =
-    requested !== null && ['0', '1', '2', '3', '4'].includes(requested)
-      ? Number(requested)
-      : (stats.quarters.find((row) => row.subjects.length)?.quarter ?? 1);
+    requested === 'all'
+      ? 'all'
+      : requested !== null && ['0', '1', '2', '3', '4'].includes(requested)
+        ? Number(requested)
+        : (stats.quarters.find((row) => row.subjects.length)?.quarter ?? 1);
   useEffect(() => {
-    if (tab === 'quarters') scope.setQuarterFilter(quarter ? String(quarter) : '');
+    if (tab === 'quarters') scope.setQuarterFilter(quarter === 'all' || !quarter ? '' : String(quarter));
   }, [tab, quarter]);
   const update = (changes) => {
     const next = new URLSearchParams(params);
     for (const [key, value] of Object.entries(changes)) next.set(key, String(value));
     setParams(next, { replace: true });
   };
+  const topicScope = { ...scope, setQuarterFilter: (value) => update({ quarter: value || 'all' }) };
   return (
     <div className="space-y-6">
       <LibraryOverview topics={scope.topics} tests={scope.tests} loading={scope.loading} compact />
@@ -62,6 +65,12 @@ export function LibraryWorkspace({ scope }) {
             sanaladi.
           </p>
           <div className="library-quarter-tabs" aria-label="Chorak tanlash">
+            <button type="button" aria-pressed={quarter === 'all'} onClick={() => update({ quarter: 'all' })}>
+              Barcha choraklar{' '}
+              <span>
+                {stats.total.questions} savol ? {stats.total.tests} test
+              </span>
+            </button>
             {stats.quarters.map((row) => (
               <button
                 type="button"
@@ -79,15 +88,19 @@ export function LibraryWorkspace({ scope }) {
               </button>
             ))}
           </div>
-          {stats.quarters.find((row) => row.quarter === quarter)?.subjects.length ? (
-            <LibraryBreakdown quarters={stats.quarters.filter((row) => row.quarter === quarter)} />
+          {quarter === 'all' || stats.quarters.find((row) => row.quarter === quarter)?.subjects.length ? (
+            <LibraryBreakdown
+              quarters={
+                quarter === 'all' ? stats.quarters : stats.quarters.filter((row) => row.quarter === quarter)
+              }
+            />
           ) : (
             <div className="library-empty">
               Bu chorakda hozircha mavzu yoki testlar yo'q.
               <button
                 type="button"
                 onClick={() => {
-                  scope.setNtQuarter(quarter || 1);
+                  scope.setNtQuarter(quarter === 'all' ? 1 : quarter || 1);
                   scope.setNewTopicOpen(true);
                 }}
               >
@@ -96,7 +109,7 @@ export function LibraryWorkspace({ scope }) {
             </div>
           )}
           <div className="grid gap-6 lg:grid-cols-12">
-            {view4(scope)}
+            {view4(topicScope)}
             <aside className="lg:col-span-5">{view7(scope)}</aside>
           </div>
         </div>

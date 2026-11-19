@@ -1,5 +1,7 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
 
+import { SubjectPicker } from '../../../components/teacher/subject-picker.jsx';
+import { subjectOptions } from '../../../lib/subject-options.js';
 export function view15(scope) {
   return (
     <form id={'new-topic-form'} onSubmit={scope.handleCreateTopic} className={'space-y-4'}>
@@ -21,24 +23,11 @@ export function view15(scope) {
           }
         </label>
       }
-      {
-        <label className={'block space-y-1.5'}>
-          {<span className={'text-sm font-medium text-slate-700 dark:text-slate-300'}>{'Fan'}</span>}
-          {
-            <input
-              type={'text'}
-              required={true}
-              maxLength={100}
-              value={scope.ntSubject}
-              onChange={(e) => scope.setNtSubject(e.target.value)}
-              placeholder={'Algebra'}
-              className={
-                'w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950'
-              }
-            />
-          }
-        </label>
-      }
+      <SubjectPicker
+        options={subjectOptions(scope.topics, scope.tests)}
+        value={scope.ntSubject}
+        onChange={scope.setNtSubject}
+      />
       {
         <label className={'block space-y-1.5'}>
           {<span className={'text-sm font-medium text-slate-700 dark:text-slate-300'}>{'Chorak'}</span>}
