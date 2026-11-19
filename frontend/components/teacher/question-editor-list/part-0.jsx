@@ -5,7 +5,7 @@ import { sectionedEditor } from '../sectioned-editor.jsx';
 import { EmptyState } from '../../ui/empty-state.jsx';
 import { view2 } from './view2.jsx';
 import { view7 } from './view7.jsx';
-import { imageControls } from './image-controls.js';
+import { useImageControls } from './image-controls.js';
 export function usePart0(scope) {
   [scope.editorSection, scope.setEditorSection] = useState(() => scope.questions[0]?.section?.id || null);
   useEffect(() => {
@@ -13,7 +13,7 @@ export function usePart0(scope) {
   }, [scope.questions[0]?.section?.id]);
   [scope.removedHistory, scope.setRemovedHistory] = useState({});
   [scope.selectedImg, scope.setSelectedImg] = useState(null);
-  imageControls(scope);
+  useImageControls(scope);
   scope.updateQuestion = (index, updater) => {
     scope.onChange(scope.questions.map((item, idx) => (idx === index ? updater(item) : item)));
   };
