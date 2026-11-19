@@ -1,10 +1,12 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
 
+import { VariantGenerator } from '../../../components/teacher/variant-generator.jsx';
 import { Download, FileText, Globe, KeyRound, Share2, Trash2 } from '../../../components/icons.js';
 import { ApiError, adminPost } from '../../../lib/api.js';
 export function view10(scope, own, perms, t) {
   return (
     <div className={'flex flex-wrap items-center gap-2'}>
+      <VariantGenerator testId={t.id} disabled={!own && (!perms.docx || !perms.key)} />
       {
         <button
           type={'button'}

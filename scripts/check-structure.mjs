@@ -113,7 +113,7 @@ for (const file of files(ROOT)) {
         report(file, `frontend import topilmadi: ${match[1]}`);
       else if (
         !match[1].startsWith('.') &&
-        !['react', 'react-dom/client', 'react-router-dom'].includes(match[1])
+        !['react', 'react-dom/client', 'react-router-dom', 'fflate'].includes(match[1])
       )
         report(file, `ruxsatsiz frontend paketi: ${match[1]}`);
     }

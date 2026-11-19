@@ -6,7 +6,11 @@ import * as bank from '../../services/shared-bank-service.mjs';
 import * as policy from '../../services/bank-policy-service.mjs';
 import { exportDocument } from '../../services/test-document-service.mjs';
 import { publishLibrary } from '../../services/library-online-service.mjs';
+import { generateVariants } from '../../services/variant-generator-service.mjs';
 export const routes = [
+  route('POST', '/admin/tests/:id/variants', async ({ params, body }) =>
+    generateVariants(params.id, await body())
+  ),
   route('GET', '/admin/topics', () => topics.listTopics()),
   route('POST', '/admin/topics', async ({ body }) => topics.createTopic(await body()), 201),
   route('GET', '/admin/topics/:id', ({ params }) => topics.findTopic(params.id)),
