@@ -1,6 +1,6 @@
 # Frontendni React.js'ga o'tkazish: AI uchun bajariladigan reja
 
-Sana: 2026-11-19. Holat: reja tayyor, migratsiya boshlanmagan.
+Sana: 2026-11-19. Holat: boshlang'ich inventar qayd etildi; React migratsiyasi hali bajarilmagan.
 Til: JavaScript + JSX. Maqsad: barcha mavjud frontend funksiyalarini React'ga
 ko'chirish; backend, API va ma'lumotlarni o'zgartirmaslik.
 Boshlash prompti: [frontend-react-prompt.md](frontend-react-prompt.md).
@@ -198,3 +198,5 @@ backend diff natijasi, commitlar va qolgan cheklovlarni ko'rsat.
 
 - 2026-11-19: Texnik topshiriq yozildi. React paketlari o'rnatilmagan;
   frontend va backend kodi ushbu reja tayyorlash vazifasida o'zgartirilmagan.
+
+- 2026-11-19: migration/react-frontend branchi ochildi. Boshlang'ich HEAD: `9db3663f9a7eeaf3da1ba302803ecbd8375335f0`; ishchi daraxt toza edi. Backend SHA-256 baseline, API va storage/oqim inventarlari Gitdan chiqarilgan `.local/react-migration/` ichida. 16 HTML kirishi sanaldi. Boshlang'ich `npm run check` va `npm run build` o'tdi (build hozir faqat check). Backend va baza o'zgartirilmadi. A bosqichidagi amallar inventarining qo'lda tahlili tugamagan; B?I bajarilmagan. Qabul mezonlari tasdiqlanmagan.
