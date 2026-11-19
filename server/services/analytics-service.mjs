@@ -14,7 +14,13 @@ export async function testAnalysis(id, params = new URLSearchParams()) {
       unanswered = 0,
       count = 0;
     for (const result of results) {
-      const position = result.questions.findIndex((q) => q.sourceIndex === index);
+      const position = result.questions.findIndex((q) =>
+        test.composition?.topics?.length
+          ? q.q === question.q &&
+            q.options.length === question.options.length &&
+            [...q.options].sort().every((option, i) => option === [...question.options].sort()[i])
+          : q.sourceIndex === index
+      );
       if (position < 0) continue;
       count++;
       const choice = result.answers[position];

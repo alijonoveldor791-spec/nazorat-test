@@ -8,6 +8,9 @@ export function view7(scope) {
         'sticky top-20 rounded-2xl border border-slate-200 bg-white p-5 space-y-4 dark:border-slate-800 dark:bg-slate-900'
       }
     >
+      <p className={'text-xs text-slate-600 dark:text-slate-300'}>
+        Har bir yangi urinishda mavzulardan belgilangan miqdorda tasodifiy savollar olinadi.
+      </p>
       {
         <div
           className={
