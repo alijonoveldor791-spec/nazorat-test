@@ -208,3 +208,6 @@ backend diff natijasi, commitlar va qolgan cheklovlarni ko'rsat.
 - 2026-11-19 C: Umumiy React UI, tema/password, modal/toast va safe content ko'chirildi. Modal fokus trap/return, noyob title ID va toast timer cleanup qo'shildi. Chrome: modal Tab/Shift+Tab/Escape, parol ko'rsatish, SPA hujjati saqlanishi, sarlavha; 390/768/1280 light/dark (6 holat), overflow yo'q, pageerror=0. Build/check o'tdi.
 
 - 2026-11-19 D: Haqiqiy izolyatsiyalangan backend bilan UI login, dashboard, sinf yaratish/tahrirlash/o'chirish, JSON backup yuklash va preview->restore, rol 403 hamda logoutdan keyin eski token 401 tekshirildi. Bosh admin login/maktab/obuna ko'rinishi ochildi. Sessiya hooki hooks/ ga ajratildi, unmountda so'rov bekor qilinadi. pageerror=0; check/build o'tdi.
+
+- 2026-11-19 E (davom etmoqda): Haqiqiy lokal UI orqali mavzu yaratish, Word preview/import, tanlash/kvota, chorak qoralamasi tuzish/saqlash va chorak filtri tekshirildi; pageerror=0. Umumiy bank va eksport tekshiruvi qolgan.
+- 2026-11-19 F (davom etmoqda): Namuna DOCX -> preview -> rasm kengligi 240px -> Enter (submit yo'q) -> Ctrl+Z/Y -> saqlash -> qayta ochish o'tdi. Backenddagi savolda asl MathML, jadval, rasm va answer=1 saqlandi; data-editor/SVG/MathJax wrapper yo'q. 90 savolli DTM va boshqa savol bilan regressiya tekshiruvi qolgan.

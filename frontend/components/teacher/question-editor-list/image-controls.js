@@ -8,7 +8,7 @@ const displaySize = (img) => ({
   width: img.getAttribute('width') || String(img.naturalWidth || Math.round(img.width) || ''),
   height: img.getAttribute('height') || String(img.naturalHeight || Math.round(img.height) || ''),
 });
-export function imageControls(scope) {
+export function useImageControls(scope) {
   const live = useRef(scope);
   live.current = scope;
   function selectedImage() {
