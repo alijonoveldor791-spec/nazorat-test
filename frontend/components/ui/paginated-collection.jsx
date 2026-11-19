@@ -1,6 +1,6 @@
 ﻿// Katta ro'yxatdan faqat tanlangan sahifa elementlarini chizadi.
 import { useState } from 'react';
-export function PaginatedCollection({ items, renderItem, pageSize = 10 }) {
+export function PaginatedCollection({ items, renderItem, pageSize = 10, alwaysShow = false }) {
   const [page, setPage] = useState(1);
   const [size, setSize] = useState(pageSize);
   const [previous, setPrevious] = useState(items);
@@ -14,7 +14,7 @@ export function PaginatedCollection({ items, renderItem, pageSize = 10 }) {
   return (
     <>
       {items.slice(start, start + size).map((item, index) => renderItem(item, start + index))}
-      {items.length > pageSize && (
+      {(alwaysShow || items.length > pageSize) && (
         <div className="collection-pagination">
           <span>
             Sahifa {current} / {pages} · Jami {items.length} ta

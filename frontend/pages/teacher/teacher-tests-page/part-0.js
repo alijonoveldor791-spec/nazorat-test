@@ -16,7 +16,7 @@ export function usePart0(scope) {
   [scope.query, scope.setQuery] = useState('');
   [scope.statusFilter, scope.setStatusFilter] = useState('');
   [scope.sortOrder, scope.setSortOrder] = useState('newest');
-  [scope.viewMode, scope.setViewMode] = useState('cards');
+  [scope.viewMode, scope.setViewMode] = useState('list');
   [scope.selectedIds, scope.setSelectedIds] = useState(new Set());
   [scope.copiedId, scope.setCopiedId] = useState(null);
   [scope.assignTestItem, scope.setAssignTestItem] = useState(null);

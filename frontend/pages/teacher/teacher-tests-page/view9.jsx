@@ -1,4 +1,5 @@
 // Katta ro'yxatning sahifalangan ko'rinishini yaratadi.
+import { CompactTestRow } from './compact-test-row.jsx';
 import { PaginatedCollection } from '../../../components/ui/paginated-collection.jsx';
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
 
@@ -10,6 +11,7 @@ export function view9(scope) {
       {
         <PaginatedCollection
           items={scope.visibleTests}
+          alwaysShow
           renderItem={(test) => {
             const assignedClasses = test.classIds.map(
               (id) =>
@@ -34,6 +36,17 @@ export function view9(scope) {
                 : test.status === 'scheduled'
                   ? 'text-blue-700 dark:text-blue-400'
                   : 'text-slate-500 dark:text-slate-400';
+            if (scope.viewMode !== 'cards')
+              return (
+                <CompactTestRow
+                  key={test.id}
+                  scope={scope}
+                  test={test}
+                  regularNames={regularNames}
+                  groupNames={groupNames}
+                  qCount={qCount}
+                />
+              );
             return (
               <article
                 key={test.id}
