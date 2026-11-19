@@ -33,13 +33,13 @@ Bir martalik browser skriptlari va dalillar faqat Gitdan chiqarilgan
 ## Hali tasdiqlanmagan mezonlar
 
 - Umumiy bank review/policy/kvota va barcha eksport amallari.
-- 90 savol/5 bo'limli DTM DOCX 189 ball yakuniy oqimi.
+- 90 savol/5 bo'limli DTM DOCX preview/save o'tdi; 189 ball bilan yakunlash sinovi qolgan.
 - Boshqa savol tahriri bilan image-history regressiyasi.
 - Ikkinchi oyna, fullscreen rad etilishi/yo'qolishi, screenshot, offline/retry,
   tez answers/version almashishi va muddatdan keyingi baholash regressiyalari.
 - Eski saqlangan haqiqiy urinishni davom ettirish; storage yordamchisi
   asl holatda ko'chirilgan, ammo bu alohida runtime sinovi o'rnini bosmaydi.
 - Natijalar filtr/pagination/statistika/fan ballari va o'chirishning to'liq matriksi.
-- Eski public/js runtime kodi hali tozalanmagan; React uni import qilmaydi.
+- Eski public/js runtime olib tashlandi; frontend va HTML/CSS iste'molchilarida havola qolmagan.
 
 Migratsiya yakuniy qabuldan o'tgan deb hisoblanmaydi.

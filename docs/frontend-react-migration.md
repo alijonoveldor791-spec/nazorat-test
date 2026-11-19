@@ -1,6 +1,6 @@
 # Frontendni React.js'ga o'tkazish: AI uchun bajariladigan reja
 
-Sana: 2026-11-19. Holat: boshlang'ich inventar qayd etildi; React migratsiyasi hali bajarilmagan.
+Sana: 2026-11-19. Holat: barcha sahifalar React'ga ko'chirilgan; yakuniy regressiya mezonlari tekshirilmoqda.
 Til: JavaScript + JSX. Maqsad: barcha mavjud frontend funksiyalarini React'ga
 ko'chirish; backend, API va ma'lumotlarni o'zgartirmaslik.
 Boshlash prompti: [frontend-react-prompt.md](frontend-react-prompt.md).
@@ -213,3 +213,6 @@ backend diff natijasi, commitlar va qolgan cheklovlarni ko'rsat.
 - 2026-11-19 F (davom etmoqda): Namuna DOCX -> preview -> rasm kengligi 240px -> Enter (submit yo'q) -> Ctrl+Z/Y -> saqlash -> qayta ochish o'tdi. Backenddagi savolda asl MathML, jadval, rasm va answer=1 saqlandi; data-editor/SVG/MathJax wrapper yo'q. 90 savolli DTM va boshqa savol bilan regressiya tekshiruvi qolgan.
 
 - 2026-11-19 G/H (davom etmoqda): Haqiqiy lokal backendda start->draft->refresh->submit->natija o'tdi; startda hujjat saqlandi. Natija tafsiloti, XLSX/CSV/Word download va print chaqiruvi o'tdi. To'liq dalillar va tasdiqlanmagan mezonlar `implementation/react-migration-validation.md` da; E?I yakunlangan deb belgilanmagan. README build/dev buyruqlari yangilandi.
+
+- 2026-11-19 F: 90 savol/5 bo'lim (30+30+10+10+10), MAJBURIY FANLAR BLOKI sarlavhali yangi DOCX React preview orqali o'qildi va DTM rejimida haqiqiy lokal serverga saqlandi. pageerror=0.
+- 2026-11-19 I (davom etmoqda): frontend/ va public HTML/CSS da eski DOM/state/runtime importlari yo'qligi tekshirildi. Ishlatilmaydigan public/js to'liq olib tashlandi. Keyingi build/check va Chrome smoke o'tdi.
