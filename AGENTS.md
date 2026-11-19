@@ -6,7 +6,7 @@
 - Har JS/JSX/MJS/CSS fayl boshida vazifasini tushuntiruvchi qisqa izoh bo'lsin.
 - HTMLda inline script, style va hodisa atributlari bo'lmasin.
 - Brauzer kirishi: frontend/main.jsx; routing frontend/app.jsx; sahifalar pages/, umumiy UI components/, yordamchilar lib/ ichida.
-- Server: routes → services → repositories. Blobs faqat repositories'da.
+- Server: backend/ ichida routes → services → repositories. Blobs faqat repositories'da.
 - Aiken parser faqat serverda. Preview `/api/admin/tests/preview` orqali.
 - UI matni o'zbek lotinida, apostrof `'`; foydalanuvchi matnini escape qiling.
 - Test va natijalardagi eski formatlarga moslikni saqlang. Maxfiy javob kalitlarini ochiq endpointlarga qo'shmang.

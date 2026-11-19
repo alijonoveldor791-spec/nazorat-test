@@ -5,6 +5,7 @@ import { relationships, documentBlocks } from '../lib/docx-renderer.mjs';
 import { makeQuestions } from '../lib/docx-questions.mjs';
 import { fail } from '../lib/http.mjs';
 import { env } from '../lib/env.mjs';
+import { hasAuxiliaryContent } from '../lib/docx-auxiliary.mjs';
 const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
 
 export function previewDocx(input) {
@@ -31,11 +32,7 @@ export function previewDocx(input) {
   const doc = parsePart(files, 'word/document.xml'),
     body = doc.getElementsByTagNameNS(W, 'body')[0];
   if (!body) fail('DOCX hujjat tanasi topilmadi.');
-  if (
-    ['headerReference', 'footerReference', 'footnoteReference', 'endnoteReference', 'commentReference'].some(
-      (tag) => doc.getElementsByTagNameNS(W, tag).length
-    )
-  )
+  if (hasAuxiliaryContent(doc, files, budget.rels))
     fail(
       "DOCX header/footer, izoh yoki footnote contentiga ega. Yo'qolishni oldini olish uchun ularni hujjat tanasiga ko'chiring."
     );

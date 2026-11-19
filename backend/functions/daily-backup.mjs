@@ -1,5 +1,5 @@
 // Netlify schedule invokes a school-scoped backup and records its status.
-import { backupAllSchools } from '../../server/services/backup-archive-service.mjs';
+import { backupAllSchools } from '../services/backup-archive-service.mjs';
 export const config = { schedule: '0 2 * * *' };
 export default async function dailyBackup() {
   const result = await backupAllSchools();

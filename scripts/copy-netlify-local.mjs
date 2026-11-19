@@ -2,7 +2,7 @@
 import { randomBytes } from 'node:crypto';
 import { cp, mkdir, readFile, writeFile, access } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { copyNetlifySnapshot } from '../server/repositories/netlify-snapshot-repo.mjs';
+import { copyNetlifySnapshot } from '../backend/repositories/netlify-snapshot-repo.mjs';
 
 const args = process.argv.slice(2);
 const siteId = args[args.indexOf('--site-id') + 1];

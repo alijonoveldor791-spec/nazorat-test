@@ -2,9 +2,23 @@
 
 Frontend React/JSX va React Router'da; Vite faqat public/app/ bundlelarini yaratadi. Mavjud CSS/assets/vendor saqlanadi. Jarayon: [React migratsiyasi](docs/frontend-react-migration.md); [tekshiruvlar va qolgan mezonlar](docs/implementation/react-migration-validation.md).
 
-Lokal ishga tushirish: `npm install`, `npm run build`, `npm run dev`, so'ng `http://localhost:3000`. Frontend o'zgarishlarini kuzatish uchun ikkinchi terminalda `npm run dev:frontend`. `npm run check` tuzilma va build manifestini tekshiradi; `npm run build` Vite bundle yaratib check bajaradi. Netlify publish: `public`, functions: `netlify/functions`.
+Lokal ishga tushirish: `npm install`, `npm run build`, `npm run dev`, so'ng `http://localhost:3000`. Frontend o'zgarishlarini kuzatish uchun ikkinchi terminalda `npm run dev:frontend`. `npm run check` tuzilma va build manifestini tekshiradi; `npm run build` Vite bundle yaratib check bajaradi. Netlify publish: `public`, functions: `backend/functions`.
 
 Mahsulot qoidalarining joriy asosi: [1-bosqich](docs/requirements/product-rules.md), [kod dalillari](docs/requirements/product-evidence.md), [vakolatlar](docs/requirements/roles.md), [ochiq qarorlar va 2-bosqich](docs/requirements/product-decisions.md). Holat: **tahlil va hujjatlar tayyor, qarorlar kutilmoqda** (2026-11-03). Talab va tavsiya amalda bajarilgan imkoniyatdan ajratilgan.
+
+## Frontend va backend
+
+- `frontend/`: React sahifalari, komponentlar va API klienti (`lib/api.js`).
+- `backend/`: router, routes, services, repositories, lib va lokal `server.mjs`.
+- `backend/functions/`: Netlify API va rejalashtirilgan backup adapterlari.
+- `public/`: tarqatiladigan HTML, CSS, assets, vendor va Vite yaratgan app/.
+- `scripts/`: tekshiruv va administrativ buyruqlar; `docs/`: hujjatlar.
+
+Frontend backend modullarini import qilmaydi; `/api/*` orqali JSON/fayl
+so'rovlari yuboradi. Lokal server 3000 portida API va public fayllarini beradi.
+Netlify `/api/*` ni backend/functions/api adapteriga yo'naltiradi.
+`.env` va `.local/development-data` loyiha ildizida saqlanadi.
+Frontend kuzatuvi: `npm run dev:frontend`; backend kuzatuvi: `npm run dev:backend`.
 
 ## Boshqa kompyuterda davom ettirish
 

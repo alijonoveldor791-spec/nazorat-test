@@ -94,19 +94,22 @@ for (const file of files(ROOT)) {
       if (!/type\s*=\s*["']module["']/i.test(match[1])) report(file, 'script type="module" bo\'lsin');
   }
   if (
-    name.startsWith('server/') &&
+    name.startsWith('backend/') &&
     /(?:from\s*|import\s*)['"]@netlify\/blobs['"]/.test(source) &&
-    !name.startsWith('server/repositories/')
+    !name.startsWith('backend/repositories/')
   )
     report(file, "Blobs importi faqat repositories/ da bo'lsin");
-  if (name.startsWith('server/routes/') && /from\s*['"][^'"]*repositories\//.test(source))
+  if (name.startsWith('backend/routes/') && /from\s*['"][^'"]*repositories\//.test(source))
     report(file, 'route repositoryni bevosita chaqirmasin');
-  if (name.startsWith('server/services/') && /from\s*['"][^'"]*blob-store\.mjs/.test(source))
+  if (name.startsWith('backend/services/') && /from\s*['"][^'"]*blob-store\.mjs/.test(source))
     report(file, 'service pastki Blobs adapterini bevosita chaqirmasin');
-  if (name === 'netlify/functions/api.mjs' && lines > 20)
+  if (name === 'backend/functions/api.mjs' && lines > 20)
     report(file, 'API kirish nuqtasi 20 qatordan oshmasin');
   if (name.startsWith('frontend/')) {
-    if (source.includes('aiken-parser') || /(?:server\/|@netlify\/blobs|process\.env)/.test(source))
+    if (
+      source.includes('aiken-parser') ||
+      /(?:(?:server|backend)\/|@netlify\/blobs|process\.env)/.test(source)
+    )
       report(file, 'frontend server sirlariga yoki parseriga boglanmasin');
     for (const match of source.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)['"]([^'"\r\n]+)['"]/g)) {
       if (match[1].startsWith('.') && !existsSync(resolve(dirname(file), match[1])))

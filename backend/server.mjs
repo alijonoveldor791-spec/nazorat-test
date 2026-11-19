@@ -4,8 +4,8 @@ import { randomBytes } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { Readable } from 'node:stream';
-import { router } from './server/router.mjs';
-import { initializeLocalStorage } from './server/repositories/storage-provider.mjs';
+import { router } from './router.mjs';
+import { initializeLocalStorage } from './repositories/storage-provider.mjs';
 
 try {
   process.loadEnvFile?.('.env');

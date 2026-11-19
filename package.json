@@ -7,9 +7,9 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "node server.mjs",
+    "dev": "node backend/server.mjs",
     "build": "vite build --config vite-config.mjs && npm run check",
-    "start": "node server.mjs",
+    "start": "node backend/server.mjs",
     "migrate:school-ids": "node scripts/migrate-school-ids.mjs",
     "recover:admin": "node scripts/recover-admin-password.mjs",
     "check": "node scripts/check-structure.mjs",
@@ -20,7 +20,8 @@
     "load:matrix": "node scripts/load/matrix.mjs",
     "load:verify": "node scripts/load/verify.mjs",
     "load:protocol": "node scripts/load/protocol.mjs",
-    "dev:frontend": "vite build --config vite-config.mjs --watch"
+    "dev:frontend": "vite build --config vite-config.mjs --watch",
+    "dev:backend": "node --watch backend/server.mjs"
   },
   "dependencies": {
     "@netlify/blobs": "^11.1.9",

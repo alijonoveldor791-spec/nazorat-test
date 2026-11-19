@@ -1,8 +1,8 @@
 // Loyiha egasi uchun aniq Netlify site'dagi admin parolini interaktiv tiklaydi.
 import { createInterface } from 'node:readline';
-import { passwordHash } from '../server/lib/password.mjs';
-import { requirePassword } from '../server/lib/password-policy.mjs';
-import { inspectAdmin, recoverAdmin } from '../server/repositories/admin-recovery-repo.mjs';
+import { passwordHash } from '../backend/lib/password.mjs';
+import { requirePassword } from '../backend/lib/password-policy.mjs';
+import { inspectAdmin, recoverAdmin } from '../backend/repositories/admin-recovery-repo.mjs';
 
 const args = process.argv.slice(2);
 const value = (key) => args[args.indexOf(key) + 1];
