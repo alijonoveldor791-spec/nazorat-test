@@ -36,24 +36,24 @@ export function PublicHeader({
               }
             >
               {
-                <a
-                  href={'/#qadamlar'}
+                <Link
+                  to={'/#qadamlar'}
                   className={
                     'whitespace-nowrap shrink-0 transition-colors hover:text-slate-900 hover:underline underline-offset-4 dark:hover:text-white'
                   }
                 >
                   {'Qanday ishlaydi'}
-                </a>
+                </Link>
               }
               {
-                <a
-                  href={'/#imkoniyatlar'}
+                <Link
+                  to={'/#imkoniyatlar'}
                   className={
                     'whitespace-nowrap shrink-0 transition-colors hover:text-slate-900 hover:underline underline-offset-4 dark:hover:text-white'
                   }
                 >
                   {'Imkoniyatlar'}
-                </a>
+                </Link>
               }
               {
                 <Link

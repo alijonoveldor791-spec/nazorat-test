@@ -1,6 +1,6 @@
 // React komponenti orqali sahifa ko'rinishi va amallarini boshqaradi.
 
-import { createContext, useCallback, useContext, useState } from 'react';
+import { createContext, useCallback, useContext, useState, useEffect, useRef } from 'react';
 import { AlertCircle, CheckCircle2, X } from './icons.js';
 const ToastContext = createContext({
   toast: () => {},
@@ -8,6 +8,14 @@ const ToastContext = createContext({
 let nextId = 1;
 export function ToastProvider({ children }) {
   const [items, setItems] = useState([]);
+  const timers = useRef(new Set());
+  useEffect(
+    () => () => {
+      for (const timer of timers.current) clearTimeout(timer);
+      timers.current.clear();
+    },
+    []
+  );
   const dismiss = useCallback((id) => {
     setItems((prev) => prev.filter((item) => item.id !== id));
   }, []);
@@ -21,9 +29,11 @@ export function ToastProvider({ children }) {
         isError,
       },
     ]);
-    setTimeout(() => {
+    const timer = setTimeout(() => {
+      timers.current.delete(timer);
       setItems((prev) => prev.filter((item) => item.id !== id));
     }, 4200);
+    timers.current.add(timer);
   }, []);
   return (
     <ToastContext.Provider

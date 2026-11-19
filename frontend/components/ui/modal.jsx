@@ -1,6 +1,7 @@
 // React komponenti orqali sahifa ko'rinishi va amallarini boshqaradi.
 import { Fragment } from 'react';
-import { useEffect } from 'react';
+import { useEffect, useId } from 'react';
+import { useDialogFocus } from '../../hooks/use-dialog-focus.js';
 import { X } from '../icons.js';
 const SIZE_CLASSES = {
   sm: 'max-w-md',
@@ -9,6 +10,8 @@ const SIZE_CLASSES = {
   xl: 'max-w-5xl',
 };
 export function Modal({ open, onClose, title, subtitle, size = 'md', children, footer }) {
+  const titleId = useId();
+  const dialogRef = useDialogFocus(open);
   useEffect(() => {
     if (!open) return;
     const onKey = (event) => {
@@ -21,9 +24,11 @@ export function Modal({ open, onClose, title, subtitle, size = 'md', children, f
   return (
     <div
       className={'fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs'}
+      ref={dialogRef}
+      tabIndex={-1}
       role={'dialog'}
       aria-modal={'true'}
-      aria-labelledby={'modal-title'}
+      aria-labelledby={titleId}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -41,7 +46,7 @@ export function Modal({ open, onClose, title, subtitle, size = 'md', children, f
               {
                 <div className={'min-w-0'}>
                   {
-                    <h2 id={'modal-title'} className={'text-lg font-semibold tracking-tight'}>
+                    <h2 id={titleId} className={'text-lg font-semibold tracking-tight'}>
                       {title}
                     </h2>
                   }

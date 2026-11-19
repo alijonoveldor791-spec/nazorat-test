@@ -2,6 +2,7 @@
 import React from 'react';
 import { lazy, Suspense } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
+import { useRouteEffects } from './hooks/use-route-effects.js';
 import { LoadingState } from './components/ui/loading-state.jsx';
 const LegacyTestsPage = lazy(() =>
   import('./pages/student/legacy-tests-page.js').then((module) => ({
@@ -80,6 +81,7 @@ const TeacherTestsPage = lazy(() =>
 );
 export function App() {
   const location = useLocation();
+  useRouteEffects();
   return (
     <Suspense fallback={<LoadingState />}>
       <Routes>
