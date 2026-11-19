@@ -2,6 +2,7 @@
 
 import { view1 } from './view1.jsx';
 import { view2 } from './view2.jsx';
+import { ResultIndicator } from '../../../components/ui/result-indicator.jsx';
 export function view3(scope) {
   return (
     <section
@@ -35,6 +36,7 @@ export function view3(scope) {
         </div>
       }
       {view2(scope)}
+      <ResultIndicator result={scope.result} />
       {
         <p className={'mt-4 text-sm text-slate-600 dark:text-slate-300'}>
           {scope.percent >= 86

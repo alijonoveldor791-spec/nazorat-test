@@ -1,4 +1,5 @@
 // Natija qidiruvi, topshirish holati va saralashni bir xil qoidalar bilan qo'llaydi.
+import { resultRatio } from './result-percent.mjs';
 import { norm } from './identity.mjs';
 import { fail } from './http.mjs';
 
@@ -42,7 +43,7 @@ export function filterResultRows(rows, params) {
 }
 export function sortResultRows(rows, sort = 'time') {
   const name = (row) => `${row.surname || ''} ${row.name || ''}`;
-  const ratio = (row) => (row.hasResult === false ? -1 : row.total ? row.score / row.total : 0);
+  const ratio = (row) => (row.hasResult === false ? -1 : resultRatio(row));
   return rows.sort((a, b) => {
     const order =
       sort === 'name'

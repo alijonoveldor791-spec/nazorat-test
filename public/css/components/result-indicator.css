@@ -1,0 +1,92 @@
+﻿/* Natija darajalarini ikkala mavzuda rang, matn va progress bilan ajratadi. */
+.result-indicator {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 90px;
+  text-align: right;
+}
+.result-indicator strong {
+  font-size: 1rem;
+}
+.result-indicator > span {
+  align-self: flex-end;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.15rem 0.5rem;
+  background: var(--result-bg);
+  color: var(--result-color);
+}
+.result-indicator-excellent {
+  --result-color: #087047;
+  --result-bg: #d1fae5;
+}
+.result-indicator-good {
+  --result-color: #16629a;
+  --result-bg: #dbeafe;
+}
+.result-indicator-average {
+  --result-color: #975500;
+  --result-bg: #fef3c7;
+}
+.result-indicator-low {
+  --result-color: #b42335;
+  --result-bg: #ffe1e5;
+}
+.result-indicator-pending {
+  --result-color: #526375;
+  --result-bg: #e2e8f0;
+}
+.result-indicator strong,
+.result-score {
+  color: var(--result-color);
+}
+.result-score {
+  font-weight: 600;
+}
+.result-indicator progress {
+  width: 100%;
+  height: 0.4rem;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: #d7dfdc;
+  color: var(--result-color);
+}
+.result-indicator progress::-webkit-progress-bar {
+  background: #d7dfdc;
+  border-radius: 999px;
+}
+.result-indicator progress::-webkit-progress-value {
+  background: var(--result-color);
+  border-radius: 999px;
+}
+.result-indicator progress::-moz-progress-bar {
+  background: var(--result-color);
+  border-radius: 999px;
+}
+.dark .result-indicator-excellent {
+  --result-color: #6ee7b7;
+  --result-bg: #153b30;
+}
+.dark .result-indicator-good {
+  --result-color: #93c5fd;
+  --result-bg: #1c3553;
+}
+.dark .result-indicator-average {
+  --result-color: #fcd34d;
+  --result-bg: #443619;
+}
+.dark .result-indicator-low {
+  --result-color: #fda4af;
+  --result-bg: #482330;
+}
+.dark .result-indicator-pending {
+  --result-color: #cbd5e1;
+  --result-bg: #29384d;
+}
+.dark .result-indicator progress,
+.dark .result-indicator progress::-webkit-progress-bar {
+  background: #334155;
+}

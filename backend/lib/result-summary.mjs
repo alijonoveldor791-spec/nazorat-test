@@ -1,4 +1,5 @@
 // Filtrlangan barcha natijalar uchun sahifalashdan mustaqil statistika.
+import { resultRatio } from './result-percent.mjs';
 import { norm as normalize } from './identity.mjs';
 export function summarizeResults(rows) {
   const people = new Set(),
@@ -24,7 +25,7 @@ export function summarizeResults(rows) {
       if (row.submissionStatus === 'not-started') notStarted++;
     } else submissions++;
     if (row.hasResult !== false && row.total > 0 && Number.isFinite(row.score)) {
-      percentSum += (row.score / row.total) * 100;
+      percentSum += resultRatio(row) * 100;
       scored++;
     }
     if (!tests.has(row.testId))

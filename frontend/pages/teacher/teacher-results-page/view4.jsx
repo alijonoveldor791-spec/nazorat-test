@@ -1,5 +1,7 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
 
+import { ResultIndicator } from '../../../components/ui/result-indicator.jsx';
+import { resultPerformance } from '../../../lib/result-performance.js';
 import { formatDateTime, percent, resultScore } from '../../../lib/format.js';
 import { view3 } from './view3.jsx';
 import { statusLabel } from './result-status.js';
@@ -16,12 +18,14 @@ export function view4(scope, r, index) {
       {<td className={'px-4 py-3 text-slate-700 dark:text-slate-200'}>{r.testTitle}</td>}
       {
         <td className={'px-4 py-3 text-right tabular-nums text-slate-800 dark:text-slate-200'}>
-          {r.hasResult === false ? '—' : resultScore(r)}
+          <span className={`result-score result-indicator-${resultPerformance(r).tone}`}>
+            {r.hasResult === false ? '-' : resultScore(r)}
+          </span>
         </td>
       }
       {
         <td className={'px-4 py-3 text-right tabular-nums font-semibold text-slate-900 dark:text-white'}>
-          {r.hasResult === false ? '—' : `${percent(r)}%`}
+          <ResultIndicator result={r} />
         </td>
       }
       {

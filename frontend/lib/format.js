@@ -1,4 +1,5 @@
 // Sana, vaqt, ball, nusxalash va fayl yuklash yordamchilarini taqdim etadi.
+import { scorePercent } from './result-performance.js';
 export function formatDateTime(value) {
   if (!value) return 'Belgilanmagan';
   const date = new Date(value);
@@ -25,8 +26,7 @@ export function fromTashkentInput(value) {
   return Number.isFinite(parsed) ? new Date(parsed).toISOString() : null;
 }
 export function percent(row) {
-  if (!row.total) return 0;
-  return Math.round((row.score / row.total) * 100);
+  return scorePercent(row) ?? 0;
 }
 export function formatScore(value) {
   const num = Number(value ?? 0);

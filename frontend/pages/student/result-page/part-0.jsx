@@ -7,6 +7,7 @@ import { api } from '../../../lib/api.js';
 import { getBrowserKey, loadResult } from '../../../lib/attempt-storage.js';
 import { view0 } from './view0.jsx';
 import { view7 } from './view7.jsx';
+import { percent } from '../../../lib/format.js';
 export function usePart0(scope) {
   scope.navigate = useNavigate();
   [scope.saved, scope.setSaved] = useState(() => loadResult());
@@ -56,7 +57,7 @@ export function usePart0(scope) {
       value: null,
     };
   ({ result: scope.result, identity: scope.identity, title: scope.title } = scope.saved);
-  scope.percent = scope.result.total ? Math.round((scope.result.score / scope.result.total) * 100) : 0;
+  scope.percent = percent(scope.result);
   scope.correct = scope.result.results ? scope.result.results.filter(Boolean).length : scope.result.score;
   scope.wrong = scope.result.total - scope.correct;
   return {

@@ -4,6 +4,10 @@ import { view4 } from './view4.jsx';
 export function view5(scope) {
   return (
     <table className={'results-table w-full text-left text-sm'}>
+      <caption className="p-4 text-left text-xs text-slate-500 dark:text-slate-400">
+        Ball ulushi = olingan ball / maksimal ball. Yuqori: 86-100%; Yaxshi: 71-85,9%; O'rta: 56-70,9%; Past:
+        0-55,9%.
+      </caption>
       {
         <thead
           className={
@@ -17,7 +21,7 @@ export function view5(scope) {
               {<th className={'px-4 py-3'}>{'Sinf'}</th>}
               {<th className={'px-4 py-3'}>{'Test'}</th>}
               {<th className={'px-4 py-3 text-right'}>{'Natija'}</th>}
-              {<th className={'px-4 py-3 text-right'}>{'Foiz'}</th>}
+              {<th className={'px-4 py-3 text-right'}>{'Ball ulushi'}</th>}
               {<th className={'px-4 py-3'}>{'Vaqt'}</th>}
               {<th className={'px-4 py-3'}>{'Holat'}</th>}
               <th className="px-4 py-3">Qoidabuzarliklar</th>
