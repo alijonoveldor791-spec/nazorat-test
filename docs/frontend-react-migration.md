@@ -113,7 +113,7 @@ public/app/                # Faqat generatsiya qilingan React bundle/chunklar
 
 ## 6. Bajarish bosqichlari
 
-- [ ] A. Boshlang'ich holat: git status, HEAD va backend fayllari baseline'ini qayd et.
+- [x] A. Boshlang'ich holat: git status, HEAD va backend fayllari baseline'ini qayd et.
   Mavjud sahifalar, API chaqiruvlari, storage kalitlari va amallar ro'yxatini tuz.
   Alohida migratsiya branchida ishlashni boshlagin; bazaga yozadigan audit ishga tushirma.
 - [ ] B. React/Vite asosi: qoidalar, JSX check, build, HTML kirishlari va routing.
@@ -200,3 +200,5 @@ backend diff natijasi, commitlar va qolgan cheklovlarni ko'rsat.
   frontend va backend kodi ushbu reja tayyorlash vazifasida o'zgartirilmagan.
 
 - 2026-11-19: migration/react-frontend branchi ochildi. Boshlang'ich HEAD: `9db3663f9a7eeaf3da1ba302803ecbd8375335f0`; ishchi daraxt toza edi. Backend SHA-256 baseline, API va storage/oqim inventarlari Gitdan chiqarilgan `.local/react-migration/` ichida. 16 HTML kirishi sanaldi. Boshlang'ich `npm run check` va `npm run build` o'tdi (build hozir faqat check). Backend va baza o'zgartirilmadi. A bosqichidagi amallar inventarining qo'lda tahlili tugamagan; B?I bajarilmagan. Qabul mezonlari tasdiqlanmagan.
+
+- 2026-11-19 A: API/storage/sahifa/amallar inventari `implementation/react-migration-baseline.md` ga yozildi.
