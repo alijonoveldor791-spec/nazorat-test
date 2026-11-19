@@ -1,6 +1,6 @@
 // Sahifaning holati, hodisalari yoki natijaviy ko'rinishini tayyorlaydi.
 
-import { useState } from 'react';
+import { useSidebar } from '../../../hooks/use-sidebar.js';
 import { useNavigate } from '../../../lib/navigation.js';
 import { logoutSession } from '../../../lib/api.js';
 import { copyToClipboard } from '../../../lib/format.js';
@@ -14,7 +14,7 @@ export function usePart0(scope) {
   ({ theme: scope.theme, toggleTheme: scope.toggleTheme } = useTheme());
   ({ toast: scope.toast } = useToast());
   scope.navigate = useNavigate();
-  [scope.mobileOpen, scope.setMobileOpen] = useState(false);
+  Object.assign(scope, useSidebar());
   scope.isSuper = scope.session?.role === 'super_admin';
   scope.navItems = scope.isSuper ? SUPER_NAV : TEACHER_NAV;
   scope.handleLogout = async () => {

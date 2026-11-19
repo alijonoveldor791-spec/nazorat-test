@@ -13,11 +13,7 @@ export function view4(scope, r, index) {
         </td>
       }
       {<td className={'px-4 py-3 text-slate-600 dark:text-slate-300'}>{r.grade}</td>}
-      {
-        <td className={'px-4 py-3 max-w-[220px] truncate text-slate-700 dark:text-slate-200'}>
-          {r.testTitle}
-        </td>
-      }
+      {<td className={'px-4 py-3 text-slate-700 dark:text-slate-200'}>{r.testTitle}</td>}
       {
         <td className={'px-4 py-3 text-right tabular-nums text-slate-800 dark:text-slate-200'}>
           {r.hasResult === false ? '—' : resultScore(r)}

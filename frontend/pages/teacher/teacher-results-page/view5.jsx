@@ -3,7 +3,7 @@
 import { view4 } from './view4.jsx';
 export function view5(scope) {
   return (
-    <table className={'w-full text-left text-sm'}>
+    <table className={'results-table w-full text-left text-sm'}>
       {
         <thead
           className={

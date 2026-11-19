@@ -5,7 +5,10 @@ export function view4(scope) {
   return (
     <div className={'min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 lg:flex'}>
       {
-        <aside className={'hidden w-64 shrink-0 border-r border-slate-200 lg:block dark:border-slate-800'}>
+        <aside
+          id="admin-sidebar"
+          className={`hidden w-64 shrink-0 border-r border-slate-200 ${scope.collapsed ? '' : 'lg:block'} dark:border-slate-800`}
+        >
           {<div className={'sticky top-0 h-screen overflow-y-auto'}>{scope.sidebarContent}</div>}
         </aside>
       }
@@ -28,13 +31,13 @@ export function view4(scope) {
           {
             <header
               className={
-                'sticky top-0 z-30 border-b border-slate-200 bg-white/90 px-4 py-3.5 backdrop-blur-md sm:px-8 dark:border-slate-800 dark:bg-slate-900/90 no-print'
+                'sticky top-0 z-30 border-b border-slate-200 bg-white/90 py-3.5 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90 no-print'
               }
             >
               {view3(scope)}
             </header>
           }
-          {<main className={'mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-8'}>{scope.children}</main>}
+          {<main className={'workspace-container flex-1 py-6'}>{scope.children}</main>}
         </div>
       }
     </div>
