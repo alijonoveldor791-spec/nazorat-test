@@ -1,6 +1,6 @@
 // Sahifaning holati, hodisalari yoki natijaviy ko'rinishini tayyorlaydi.
 import { useCallback, useEffect, useState } from 'react';
-import { useAdminSession } from '../../../lib/use-admin-session.js';
+import { useAdminSession } from '../../../hooks/use-admin-session.js';
 import { useToast } from '../../../components/toast-context.jsx';
 import { ApiError, superApi } from '../../../lib/api.js';
 import { ACTIONS } from './shared.js';

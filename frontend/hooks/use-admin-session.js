@@ -1,7 +1,7 @@
 // Admin sessiyasi va rolini server orqali tekshirib, kerakli kabinetga yo'naltiradi.
 import { useEffect, useState } from 'react';
-import { useNavigate } from './navigation.js';
-import { adminApi, ApiError, clearToken, getToken } from './api.js';
+import { useNavigate } from '../lib/navigation.js';
+import { adminApi, ApiError, clearToken, getToken } from '../lib/api.js';
 export function useAdminSession(allowedRoles) {
   const navigate = useNavigate();
   const [session, setSession] = useState(null);
@@ -9,6 +9,7 @@ export function useAdminSession(allowedRoles) {
   const [error, setError] = useState(null);
   useEffect(() => {
     let active = true;
+    const controller = new AbortController();
     const roles =
       allowedRoles === 'teacher'
         ? ['school_admin', 'legacy_admin']
@@ -22,7 +23,7 @@ export function useAdminSession(allowedRoles) {
       });
       return;
     }
-    adminApi('session')
+    adminApi('session', { signal: controller.signal })
       .then((data) => {
         if (!active) return;
         if (!roles.includes(data.role)) {
@@ -48,6 +49,7 @@ export function useAdminSession(allowedRoles) {
       });
     return () => {
       active = false;
+      controller.abort();
     };
   }, [navigate]);
   return {

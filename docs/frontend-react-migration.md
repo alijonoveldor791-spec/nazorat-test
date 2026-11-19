@@ -120,7 +120,7 @@ public/app/                # Faqat generatsiya qilingan React bundle/chunklar
   Avval bitta oddiy sahifa va chuqur URL refreshini ishlatib ko'r.
 - [x] C. Umumiy UI: layout, navbar/sidebar, modal, toast, loading, tema,
   parol ko'rsatish, safe content, SVG ikonlar va mobil ko'rinish.
-- [ ] D. Kirish, bosh admin, o'qituvchi paneli, sinflar va sozlamalar.
+- [x] D. Kirish, bosh admin, o'qituvchi paneli, sinflar va sozlamalar.
   Login/rol/session/logout, CRUD va mavjud import/backup amallarini saqla.
 - [ ] E. Testlar, savollar bazasi va umumiy bank: ro'yxatlar, filtrlar,
   choraklar, mavzu tanlash, kvota, import, tahrir, nusxalash va eksport.
@@ -206,3 +206,5 @@ backend diff natijasi, commitlar va qolgan cheklovlarni ko'rsat.
 - 2026-11-19 B: React 19.3.1, Router 7.18.6, Vite 8.3.8 locklandi; JSX manbalari frontend/ ga ko'chirildi. 16 HTML umumiy /app/main.js ga ulandi; lazy route chunklar, eski aliaslar va query saqlandi. Chrome smoke: bosh sahifa, kodli kirish, eski testlar, ikkala login aliasi, ruxsatsiz kabinet redirectlari, bo'sh test/natija redirectlari; pageerror yo'q. Build/check o'tdi. Qolgan bosqichlarda amallar tekshiriladi.
 
 - 2026-11-19 C: Umumiy React UI, tema/password, modal/toast va safe content ko'chirildi. Modal fokus trap/return, noyob title ID va toast timer cleanup qo'shildi. Chrome: modal Tab/Shift+Tab/Escape, parol ko'rsatish, SPA hujjati saqlanishi, sarlavha; 390/768/1280 light/dark (6 holat), overflow yo'q, pageerror=0. Build/check o'tdi.
+
+- 2026-11-19 D: Haqiqiy izolyatsiyalangan backend bilan UI login, dashboard, sinf yaratish/tahrirlash/o'chirish, JSON backup yuklash va preview->restore, rol 403 hamda logoutdan keyin eski token 401 tekshirildi. Bosh admin login/maktab/obuna ko'rinishi ochildi. Sessiya hooki hooks/ ga ajratildi, unmountda so'rov bekor qilinadi. pageerror=0; check/build o'tdi.

@@ -1,7 +1,7 @@
 // Sahifaning holati, hodisalari yoki natijaviy ko'rinishini tayyorlaydi.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from '../../../lib/navigation.js';
-import { useAdminSession } from '../../../lib/use-admin-session.js';
+import { useAdminSession } from '../../../hooks/use-admin-session.js';
 import { useToast } from '../../../components/toast-context.jsx';
 import { ApiError, adminApi, adminPost } from '../../../lib/api.js';
 import { copyToClipboard } from '../../../lib/format.js';

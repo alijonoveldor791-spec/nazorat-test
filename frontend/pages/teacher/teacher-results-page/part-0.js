@@ -1,6 +1,6 @@
 // Natijalar sahifasining holati va filtrlarga mos server so'rovlarini tayyorlaydi.
 import { useCallback as callback, useEffect, useRef, useState as state } from 'react';
-import { useAdminSession } from '../../../lib/use-admin-session.js';
+import { useAdminSession } from '../../../hooks/use-admin-session.js';
 import { useToast } from '../../../components/toast-context.jsx';
 import { adminApi } from '../../../lib/api.js';
 import { needsTest } from './result-status.js';

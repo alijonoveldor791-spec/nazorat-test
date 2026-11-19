@@ -1,6 +1,6 @@
 // Sahifaning holati, hodisalari yoki natijaviy ko'rinishini tayyorlaydi.
 import { useState } from 'react';
-import { useAdminSession } from '../../../lib/use-admin-session.js';
+import { useAdminSession } from '../../../hooks/use-admin-session.js';
 import { useToast } from '../../../components/toast-context.jsx';
 export function usePart0(scope) {
   ({ session: scope.session, loading: scope.sessionLoading } = useAdminSession('teacher'));
