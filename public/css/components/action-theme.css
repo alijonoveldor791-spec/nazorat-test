@@ -1,0 +1,37 @@
+﻿/* Asosiy amallar va tanlangan boshqaruvlar uchun yagona yashil rangni belgilaydi. */
+:root {
+  --action-green: #009f79;
+  --action-green-hover: #008565;
+  --action-green-pressed: #006f54;
+}
+:is(button, a).bg-blue-600,
+:is(button, a).bg-emerald-600,
+:is(button, a).bg-blue-700,
+.library-primary,
+.library-main-tabs button[aria-current],
+.library-quarter-tabs button[aria-pressed='true'],
+button[aria-pressed='true']:not(:disabled),
+.results-page-number[aria-current='page'] {
+  background-color: var(--action-green);
+  border-color: var(--action-green);
+  color: #fff;
+}
+@media (hover: hover) {
+  :is(button, a).bg-blue-600:hover,
+  :is(button, a).bg-emerald-600:hover,
+  :is(button, a).bg-blue-700:hover,
+  .library-primary:hover,
+  .library-main-tabs button[aria-current]:hover,
+  .library-quarter-tabs button[aria-pressed='true']:hover,
+  button[aria-pressed='true']:not(:disabled):hover,
+  .results-page-number[aria-current='page']:hover {
+    background-color: var(--action-green-hover);
+    border-color: var(--action-green-hover);
+    color: #fff;
+  }
+}
+:is(button, a).bg-blue-600:active,
+:is(button, a).bg-emerald-600:active,
+.library-primary:active {
+  background-color: var(--action-green-pressed);
+}

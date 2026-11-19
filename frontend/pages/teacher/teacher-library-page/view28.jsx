@@ -99,7 +99,7 @@ export function view28(scope) {
           open={Boolean(scope.draft)}
           onClose={() => scope.setDraft(null)}
           title={'Test qoralamasi'}
-          subtitle={`Jami ${scope.draft?.questions.length ?? 0} ta savol`}
+          subtitle={`Jami ${scope.draft?.questions.length ?? 0} ta savol; ro'yxat sahifalab ko'rsatiladi`}
           size={'lg'}
           footer={
             <Fragment>

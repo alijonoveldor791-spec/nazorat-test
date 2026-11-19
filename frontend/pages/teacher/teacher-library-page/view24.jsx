@@ -1,3 +1,5 @@
+// Katta ro'yxatning sahifalangan ko'rinishini yaratadi.
+import { PaginatedCollection } from '../../../components/ui/paginated-collection.jsx';
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
 
 import { view23 } from './view23.jsx';
@@ -40,7 +42,11 @@ export function view24(scope) {
           }
         </div>
       }
-      {<div className={'space-y-3'}>{scope.draft.questions.map((q, i) => view23(scope, i, q))}</div>}
+      {
+        <div className={'space-y-3'}>
+          {<PaginatedCollection items={scope.draft.questions} renderItem={(q, i) => view23(scope, i, q)} />}
+        </div>
+      }
     </div>
   );
 }

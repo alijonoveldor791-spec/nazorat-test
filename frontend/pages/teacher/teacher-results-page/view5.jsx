@@ -20,6 +20,7 @@ export function view5(scope) {
               {<th className={'px-4 py-3 text-right'}>{'Foiz'}</th>}
               {<th className={'px-4 py-3'}>{'Vaqt'}</th>}
               {<th className={'px-4 py-3'}>{'Holat'}</th>}
+              <th className="px-4 py-3">Qoidabuzarliklar</th>
               {<th className={'px-4 py-3 text-right no-print'}>{'Amallar'}</th>}
             </tr>
           }

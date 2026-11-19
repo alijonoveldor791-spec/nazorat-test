@@ -1,3 +1,5 @@
+// Katta ro'yxatning sahifalangan ko'rinishini yaratadi.
+import { PaginatedCollection } from '../../../components/ui/paginated-collection.jsx';
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
 
 import { BookOpen } from '../../../components/icons.js';
@@ -44,29 +46,34 @@ export function view14(scope) {
         </div>
       ) : (
         <div className={'grid gap-3 md:grid-cols-2'}>
-          {scope.sharedTests
-            .filter((st) => `${st.title} ${st.subject}`.toLowerCase().includes(scope.bankQuery.toLowerCase()))
-            .map((st) => (
-              <article
-                key={st.id}
-                className={'rounded-xl border border-slate-200 p-4 space-y-3 dark:border-slate-800'}
-              >
-                {
-                  <div>
-                    {<h3 className={'font-semibold text-slate-900 dark:text-white'}>{st.title}</h3>}
-                    {
-                      <p className={'text-xs text-slate-500 dark:text-slate-400'}>
-                        {st.subject}
-                        {' \u00B7 '}
-                        {st.count ?? st.questions?.length ?? 0}
-                        {' savol'}
-                      </p>
-                    }
-                  </div>
-                }
-                {view13(scope, st)}
-              </article>
-            ))}
+          {
+            <PaginatedCollection
+              items={scope.sharedTests.filter((st) =>
+                `${st.title} ${st.subject}`.toLowerCase().includes(scope.bankQuery.toLowerCase())
+              )}
+              renderItem={(st) => (
+                <article
+                  key={st.id}
+                  className={'rounded-xl border border-slate-200 p-4 space-y-3 dark:border-slate-800'}
+                >
+                  {
+                    <div>
+                      {<h3 className={'font-semibold text-slate-900 dark:text-white'}>{st.title}</h3>}
+                      {
+                        <p className={'text-xs text-slate-500 dark:text-slate-400'}>
+                          {st.subject}
+                          {' \u00B7 '}
+                          {st.count ?? st.questions?.length ?? 0}
+                          {' savol'}
+                        </p>
+                      }
+                    </div>
+                  }
+                  {view13(scope, st)}
+                </article>
+              )}
+            />
+          }
         </div>
       )}
     </section>

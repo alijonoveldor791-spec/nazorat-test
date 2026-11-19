@@ -1,3 +1,5 @@
+// Katta ro'yxatning sahifalangan ko'rinishini yaratadi.
+import { PaginatedCollection } from '../../../components/ui/paginated-collection.jsx';
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
 
 import { EmptyState } from '../../../components/ui/empty-state.jsx';
@@ -36,11 +38,16 @@ export function view11(scope) {
       )}
       {scope.detailRow.questions?.length ? (
         <div className={'space-y-3'}>
-          {scope.detailRow.questions.map((q, idx) => {
-            const chosen = scope.detailRow.answers?.[idx] ?? null;
-            const isCorrect = chosen === q.answer;
-            return view10(scope, idx, q, isCorrect, chosen);
-          })}
+          {
+            <PaginatedCollection
+              items={scope.detailRow.questions}
+              renderItem={(q, idx) => {
+                const chosen = scope.detailRow.answers?.[idx] ?? null;
+                const isCorrect = chosen === q.answer;
+                return view10(scope, idx, q, isCorrect, chosen);
+              }}
+            />
+          }
         </div>
       ) : (
         <EmptyState

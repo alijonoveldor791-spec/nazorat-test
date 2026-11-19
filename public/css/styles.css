@@ -32,3 +32,5 @@
 @import './components/select-theme.css';
 @import './components/library-breakdown.css';
 @import './components/library-workspace.css';
+@import './components/action-theme.css';
+@import './components/collection-pagination.css';

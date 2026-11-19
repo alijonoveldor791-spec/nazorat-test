@@ -1,0 +1,27 @@
+﻿/* Katta ro'yxatlardagi sahifa boshqaruvlarini mobil va grid konteynerlarda joylashtiradi. */
+.collection-pagination {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 0;
+  font-size: 0.8rem;
+}
+.collection-pagination > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.collection-pagination button,
+.collection-pagination select {
+  border: 1px solid #a6b3ae;
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.6rem;
+}
+.collection-pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

@@ -1,3 +1,5 @@
+// O'quvchi natijasi, qoidabuzarlik soni va sahifalangan tahlil.
+import { PaginatedCollection } from '../../../components/ui/paginated-collection.jsx';
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
 import { Fragment } from 'react';
 import { Link } from '../../../lib/navigation.js';
@@ -9,6 +11,9 @@ export function view7(scope) {
   return (
     <Fragment>
       {view3(scope)}
+      <p className="text-sm text-slate-600 dark:text-slate-300">
+        Qoidabuzarliklar: {scope.result.violationCount ?? 0} marta
+      </p>
       {scope.result.sections && scope.result.sections.length > 0 && view4(scope)}
       {scope.result.results && scope.result.results.length > 0 && view5(scope)}
       {scope.result.review && scope.result.review.length > 0 && (
@@ -24,10 +29,15 @@ export function view7(scope) {
           }
           {
             <div className={'divide-y divide-slate-200 dark:divide-slate-800'}>
-              {scope.result.review.map((item, idx) => {
-                const isCorrect = item.selected === item.answer;
-                return view6(scope, idx, item, isCorrect);
-              })}
+              {
+                <PaginatedCollection
+                  items={scope.result.review}
+                  renderItem={(item, idx) => {
+                    const isCorrect = item.selected === item.answer;
+                    return view6(scope, idx, item, isCorrect);
+                  }}
+                />
+              }
             </div>
           }
         </section>

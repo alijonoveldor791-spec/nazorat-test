@@ -1,3 +1,5 @@
+// Katta ro'yxatning sahifalangan ko'rinishini yaratadi.
+import { PaginatedCollection } from '../../../components/ui/paginated-collection.jsx';
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
 
 import { ShieldCheck } from '../../../components/icons.js';
@@ -25,18 +27,23 @@ export function view1(scope) {
           }
           {
             <div className={'flex flex-wrap gap-2'}>
-              {scope.policies.map((p) => (
-                <button
-                  key={p.id}
-                  type={'button'}
-                  onClick={() => scope.loadPolicyIntoForm(p)}
-                  className={
-                    'rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200'
-                  }
-                >
-                  {p.id}
-                </button>
-              ))}
+              {
+                <PaginatedCollection
+                  items={scope.policies}
+                  renderItem={(p) => (
+                    <button
+                      key={p.id}
+                      type={'button'}
+                      onClick={() => scope.loadPolicyIntoForm(p)}
+                      className={
+                        'rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200'
+                      }
+                    >
+                      {p.id}
+                    </button>
+                  )}
+                />
+              }
             </div>
           }
         </div>
