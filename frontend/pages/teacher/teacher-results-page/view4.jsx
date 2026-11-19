@@ -20,13 +20,11 @@ export function view4(scope, r, index) {
       }
       {
         <td className={'px-4 py-3 text-right tabular-nums text-slate-800 dark:text-slate-200'}>
-          <td className="px-4 py-3 tabular-nums">{r.violationCount ?? 0} marta</td>
           {r.hasResult === false ? '—' : resultScore(r)}
         </td>
       }
       {
         <td className={'px-4 py-3 text-right tabular-nums font-semibold text-slate-900 dark:text-white'}>
-          <td className="px-4 py-3 tabular-nums">{r.violationCount ?? 0} marta</td>
           {r.hasResult === false ? '—' : `${percent(r)}%`}
         </td>
       }
