@@ -1,4 +1,6 @@
 ﻿// Savollar bazasining tablari va chorak tanlovini URL parametrlari bilan boshqaradi.
+import { LibrarySubjects } from './library-subjects.jsx';
+import { subjectKey } from '../../../lib/subject-options.js';
 import { useEffect } from 'react';
 import { useSearchParams } from '../../../lib/navigation.js';
 import { libraryStatistics } from '../../../lib/library-statistics.js';
@@ -11,7 +13,13 @@ import { view12 } from './view12.jsx';
 import { view14 } from './view14.jsx';
 export function LibraryWorkspace({ scope }) {
   const [params, setParams] = useSearchParams();
-  const stats = libraryStatistics(scope.topics, scope.tests);
+  const subject = params.get('subject') || '';
+  const matches = (row) => !subject || subjectKey(row.subject) === subjectKey(subject);
+  const stats = libraryStatistics(scope.topics.filter(matches), scope.tests.filter(matches));
+  useEffect(() => {
+    scope.setSubjectFilter(subject);
+    scope.setTestPage(1);
+  }, [subject]);
   const tab = ['tests', 'quarters', 'bank'].includes(params.get('tab')) ? params.get('tab') : 'tests';
   const requested = params.get('quarter');
   const quarter =
@@ -28,10 +36,16 @@ export function LibraryWorkspace({ scope }) {
     for (const [key, value] of Object.entries(changes)) next.set(key, String(value));
     setParams(next, { replace: true });
   };
-  const topicScope = { ...scope, setQuarterFilter: (value) => update({ quarter: value || 'all' }) };
+  const selectedScope = {
+    ...scope,
+    setSubjectFilter: (value) => update({ subject: value }),
+    setQuarterFilter: (value) => update({ quarter: value || 'all' }),
+  };
+  const topicScope = selectedScope;
   return (
     <div className="space-y-6">
       <LibraryOverview topics={scope.topics} tests={scope.tests} loading={scope.loading} compact />
+      <LibrarySubjects scope={scope} value={subject} onChange={(value) => update({ subject: value })} />
       <nav className="library-main-tabs" aria-label="Savollar bazasi bo'limlari">
         {[
           ['tests', 'Saqlangan testlar', scope.tests.length],
@@ -55,9 +69,9 @@ export function LibraryWorkspace({ scope }) {
       {scope.loading ? (
         <LoadingState />
       ) : tab === 'tests' ? (
-        view12(scope)
+        view12(selectedScope)
       ) : tab === 'bank' ? (
-        view14(scope)
+        view14({ ...scope, sharedTests: scope.sharedTests.filter(matches) })
       ) : (
         <div className="space-y-6">
           <p className="text-xs text-slate-500 dark:text-slate-400">

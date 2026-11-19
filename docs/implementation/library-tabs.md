@@ -36,3 +36,9 @@ filtrlanadi. quarter=all barcha choraklarni ochadi; tanlov refreshda saqlanadi.
 Turli choraklardan bir sinf/fan mavzularini tanlash saqlangan. UI mock Chrome
 sinovida mavjud/yangi fan, ikki chorak mavzusini birga tanlash, qoralama
 tugmasi faolligi va all-query refresh tekshirildi. check/build o'tdi.
+
+Fan tanlovi endi sahifaning yuqorisida Baza fani ro'yxatida turadi; subject=
+URL parametri bilan refresh va tablar orasida saqlanadi. Fan ichida yangi
+mavzu ochilganda fan oldindan to'ldiriladi. Chorak statistika va umumiy bank
+ham shu fan bo'yicha saralanadi. Chrome UI mock: subject URL/refresh va
+mavzu modaliga tanlangan fan avtomatik uzatilishi tekshirildi.

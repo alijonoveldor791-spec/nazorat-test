@@ -35,7 +35,10 @@ export function view28(scope) {
           {
             <button
               type={'button'}
-              onClick={() => scope.setNewTopicOpen(true)}
+              onClick={() => {
+                scope.setNtSubject(scope.subjectFilter);
+                scope.setNewTopicOpen(true);
+              }}
               className={
                 'inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 whitespace-nowrap'
               }
