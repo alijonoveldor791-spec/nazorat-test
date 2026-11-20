@@ -12,7 +12,8 @@ Mahsulot qoidalarining joriy asosi: [1-bosqich](docs/requirements/product-rules.
 - `backend/`: router, routes, services, repositories, lib va lokal `server.mjs`.
 - `backend/functions/`: Netlify API va rejalashtirilgan backup adapterlari.
 - `public/`: tarqatiladigan HTML, CSS, assets, vendor va Vite yaratgan app/.
-- `scripts/`: tekshiruv va administrativ buyruqlar; `docs/`: hujjatlar.
+- `scripts/`: build tekshiruvlari, lock normalizatsiyasi, lokal nusxalash, migratsiya, admin tiklash va yuklama vositalari; `docs/`: hujjatlar.
+- `samples/` sinov namunalari olib tashlangan; ilova uchun kerak emas.
 
 Frontend backend modullarini import qilmaydi; `/api/*` orqali JSON/fayl
 so'rovlari yuboradi. Lokal server 3000 portida API va public fayllarini beradi.
