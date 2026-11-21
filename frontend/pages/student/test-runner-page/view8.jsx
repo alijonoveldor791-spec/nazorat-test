@@ -28,11 +28,7 @@ export function view8(scope) {
           }
         >
           {
-            <div
-              className={
-                'mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6'
-              }
-            >
+            <div className={'workspace-container flex flex-wrap items-center justify-between gap-4 py-3'}>
               {
                 <div className={'min-w-0'}>
                   {
@@ -69,7 +65,7 @@ export function view8(scope) {
       {
         <main
           inert={scope.guardBlocked || !scope.ownershipReady}
-          className={'exam-content mx-auto grid max-w-6xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12'}
+          className={'exam-content workspace-container grid gap-6 py-6 lg:grid-cols-12'}
         >
           {view5(scope)}
           {
