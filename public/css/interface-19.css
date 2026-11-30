@@ -94,16 +94,38 @@
   z-index: 30;
   opacity: 0.045;
   font-family: var(--font-mono);
-  letter-spacing: 0.12em;
-  white-space: nowrap;
-  justify-content: center;
+  letter-spacing: 0.04em;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
   align-items: center;
-  font-size: clamp(1.25rem, 3vw, 2.5rem);
+  gap: 1rem;
+  padding: 1rem;
+  overflow: hidden;
+  font-size: clamp(0.75rem, 1.6vw, 1.5rem);
   font-weight: 700;
-  display: flex;
+  display: grid;
   position: fixed;
   inset: 0;
-  transform: rotate(-24deg);
+}
+.exam-watermark-label {
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transform: rotate(-15deg);
+}
+@media (max-width: 640px) {
+  .exam-watermark {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(10, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+}
+.rich-content mjx-container[jax='SVG']:not([display]) {
+  display: inline;
+}
+.rich-content mjx-container[jax='SVG'] > svg {
+  display: inline-block;
+  max-width: none;
 }
 .rich-content p {
   margin: 0.35rem 0;

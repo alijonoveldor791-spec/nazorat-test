@@ -5,6 +5,7 @@ import { view0 } from './view0.jsx';
 import { view1 } from './view1.jsx';
 import { view5 } from './view5.jsx';
 import { view7 } from './view7.jsx';
+const WATERMARK_COUNT = 10;
 export function view8(scope) {
   return (
     <div
@@ -14,9 +15,13 @@ export function view8(scope) {
     >
       {
         <div className={'exam-watermark'} aria-hidden={'true'}>
-          {scope.state.identity.surname} {scope.state.identity.name}
-          {' \u00B7 '}
-          {scope.state.identity.studentId || scope.state.attemptId}
+          {Array.from({ length: WATERMARK_COUNT }, (_, index) => (
+            <span className={'exam-watermark-label'} key={index}>
+              {scope.state.identity.surname} {scope.state.identity.name}
+              {' \u00B7 '}
+              {scope.state.identity.grade}
+            </span>
+          ))}
         </div>
       }
       {scope.guardBlocked && view0(scope)}
