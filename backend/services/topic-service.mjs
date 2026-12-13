@@ -24,7 +24,7 @@ export async function createTopic(input) {
     schoolId: currentAccess().schoolId,
     grade: string(input.grade, 'Sinf', 60),
     subject: string(input.subject, 'Fan', 100),
-    quarter: integer(input.quarter, 'Chorak', 1, 4),
+    quarter: integer(input.quarter === '' || input.quarter == null ? 0 : input.quarter, 'Chorak', 0, 4),
     name: string(input.name, 'Mavzu', 160),
     questions: [],
     version: 1,
@@ -39,7 +39,7 @@ export async function appendQuestions(id, input) {
   await findTopic(id);
   const questions = questionsValid(input.questions).map((q) => ({ ...q, id: randomUUID(), archived: false }));
   return repo.updateTopic(id, (row) => {
-    if (!row) fail('Mavzu topilmadi.', 404);
+    if (!row || row.deleted) fail('Mavzu topilmadi.', 404);
     if (row.version !== input.version) fail('Mavzu yangilangan. Qayta yuklang.', 409);
     if (row.questions.length + questions.length > 2000) fail('Mavzuda 2000 tadan ortiq savol mumkin emas.');
     uniqueQuestionBank([...row.questions.filter((q) => !q.archived), ...questions]);
@@ -56,7 +56,8 @@ export async function editTopicQuestion(id, input) {
   await findTopic(id);
   const question = input.question ? questionsValid([input.question])[0] : null;
   return repo.updateTopic(id, (row) => {
-    if (!row || !row.questions.some((q) => q.id === input.questionId)) fail('Savol topilmadi.', 404);
+    if (!row || row.deleted || !row.questions.some((q) => q.id === input.questionId))
+      fail('Savol topilmadi.', 404);
     if (row.version !== input.version) fail('Mavzu yangilangan. Qayta yuklang.', 409);
     return {
       ...row,
@@ -67,4 +68,15 @@ export async function editTopicQuestion(id, input) {
       ),
     };
   });
+}
+export async function deleteTopic(id, input) {
+  requireRole(currentAccess(), ['school_admin']);
+  await findTopic(id);
+  await repo.updateTopic(id, (row) => {
+    if (!row || row.deleted) fail('Mavzu topilmadi.', 404);
+    if (row.version !== input.version) fail('Mavzu yangilangan. Qayta yuklang.', 409);
+    const now = new Date().toISOString();
+    return { ...row, questions: [], deleted: true, deletedAt: now, updatedAt: now, version: row.version + 1 };
+  });
+  return { ok: true };
 }

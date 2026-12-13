@@ -6,11 +6,15 @@ import { requireOrigin } from './bank-policy-service.mjs';
 import { settingsValid, scheduleValid } from '../lib/validate.mjs';
 import { testCodeFor, changeTestCode } from './test-code-service.mjs';
 import { fail } from '../lib/http.mjs';
+import { validateQuestionBank } from '../lib/question-bank.mjs';
+import { scoringPolicy } from '../lib/scoring-policy.mjs';
 export async function publishLibrary(id, input) {
   const test = await findTest(id);
   await requireOrigin(test, 'online');
-  const settings = settingsValid(input.settings),
+  const settings = settingsValid({ ...test.settings, ...input.settings }),
     schedule = scheduleValid(input.schedule);
+  validateQuestionBank(test.questions, settings, test.testType);
+  scoringPolicy(test.questions, settings.scoringMode, test.testType);
   if (test.origin?.type === 'shared' && settings.showAnswers)
     fail('Umumiy testda javoblarni ochish mumkin emas.', 403);
   await assignTest(id, input);

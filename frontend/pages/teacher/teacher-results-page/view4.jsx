@@ -8,6 +8,15 @@ import { statusLabel } from './result-status.js';
 export function view4(scope, r, index) {
   return (
     <tr key={r.id} className={'hover:bg-slate-50/70 dark:hover:bg-slate-800/40'}>
+      <td className="px-4 py-3 no-print">
+        <input
+          type="checkbox"
+          disabled={r.hasResult === false || scope.bulkBusy || scope.selectionBusy}
+          checked={scope.selectedResults.has(r.id)}
+          onChange={(event) => scope.toggleResult(r, event.target.checked)}
+          aria-label={`${r.surname || ''} ${r.name || ''}: natijani tanlash`}
+        />
+      </td>
       {<td className={'px-4 py-3'}>{(scope.page - 1) * 20 + index + 1}</td>}
       {
         <td className={'px-4 py-3 font-medium text-slate-900 dark:text-white'}>

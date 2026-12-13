@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 
 import { formatDateTime } from '../../../lib/format.js';
 export function view2(scope) {
@@ -26,13 +27,14 @@ export function view2(scope) {
                 </span>
               }
               {
-                <button
+                <ActionButton
+                  loadingLabel={'Tayyorlanmoqda...'}
                   type={'button'}
                   onClick={() => scope.handleDownloadArchive(item.id)}
                   className={'font-medium text-blue-600 hover:underline dark:text-blue-400'}
                 >
                   {'Yuklab olish'}
-                </button>
+                </ActionButton>
               }
             </div>
           ))}

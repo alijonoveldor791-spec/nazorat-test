@@ -1,4 +1,6 @@
 // Sahifaning holati, hodisalari yoki natijaviy ko'rinishini tayyorlaydi.
+import { usePendingAction } from '../../../hooks/use-pending-action.js';
+import { directionOptions } from '../../../lib/direction-options.js';
 import { useMemo } from 'react';
 import { ApiError, adminApi, adminPost } from '../../../lib/api.js';
 import { downloadBlob } from '../../../lib/format.js';
@@ -66,12 +68,7 @@ export function usePart1(scope) {
     return scope.classes.filter((c) => !scope.assignTestItem.classIds.includes(c.id));
   }, [scope.assignTestItem, scope.classes]);
   scope.assignDirections = useMemo(
-    () =>
-      Array.from(
-        new Set(
-          scope.assignableClasses.filter((c) => c.kind === 'group' && c.direction).map((c) => c.direction)
-        )
-      ),
+    () => directionOptions(scope.assignableClasses.filter((c) => c.kind === 'group').map((c) => c.direction)),
     [scope.assignableClasses]
   );
   scope.handleAssignSubmit = async (e) => {
@@ -89,6 +86,9 @@ export function usePart1(scope) {
       scope.toast(err instanceof ApiError ? err.message : 'Biriktirishda xato yuz berdi.', true);
     }
   };
+  const pendingAction = usePendingAction(scope.handleAssignSubmit);
+  scope.handleAssignSubmit = pendingAction.run;
+  scope.assigning = pendingAction.pending;
   scope.allVisibleSelected =
     scope.visibleTests.length > 0 && scope.visibleTests.every((t) => scope.selectedIds.has(t.id));
   return {

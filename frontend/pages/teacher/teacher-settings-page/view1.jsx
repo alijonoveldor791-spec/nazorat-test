@@ -1,11 +1,13 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 
 import { Download, Upload } from '../../../components/icons.js';
 export function view1(scope) {
   return (
     <div className={'flex flex-wrap gap-3'}>
       {
-        <button
+        <ActionButton
+          loadingLabel={'Tayyorlanmoqda...'}
           type={'button'}
           onClick={scope.handleDownloadBackup}
           className={
@@ -14,7 +16,7 @@ export function view1(scope) {
         >
           {<Download className={'h-4 w-4'} />}
           {<span>{'Zaxira nusxa yuklab olish'}</span>}
-        </button>
+        </ActionButton>
       }
       {
         <label

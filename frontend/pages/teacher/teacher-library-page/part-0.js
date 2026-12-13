@@ -27,9 +27,10 @@ export function usePart0(scope) {
   [scope.testPageSize, scope.setTestPageSize] = useState(4);
   [scope.bankQuery, scope.setBankQuery] = useState('');
   [scope.newTopicOpen, scope.setNewTopicOpen] = useState(false);
+  [scope.createTestOpen, scope.setCreateTestOpen] = useState(false);
   [scope.ntGrade, scope.setNtGrade] = useState('');
   [scope.ntSubject, scope.setNtSubject] = useState('');
-  [scope.ntQuarter, scope.setNtQuarter] = useState(1);
+  [scope.ntQuarter, scope.setNtQuarter] = useState(0);
   [scope.ntName, scope.setNtName] = useState('');
   [scope.promptTopic, scope.setPromptTopic] = useState(null);
   [scope.promptCount, scope.setPromptCount] = useState(20);
@@ -55,4 +56,6 @@ export function usePart0(scope) {
   [scope.pubShuffleO, scope.setPubShuffleO] = useState(false);
   [scope.publishedCode, scope.setPublishedCode] = useState(null);
   [scope.deleteTestId, scope.setDeleteTestId] = useState(null);
+  [scope.deleteTopic, scope.setDeleteTopic] = useState(null);
+  [scope.deleteTopicBusy, scope.setDeleteTopicBusy] = useState(false);
 }

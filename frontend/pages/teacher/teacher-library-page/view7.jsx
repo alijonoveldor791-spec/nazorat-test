@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 
 import { view6 } from './view6.jsx';
 export function view7(scope) {
@@ -77,7 +78,8 @@ export function view7(scope) {
         </p>
       )}
       {
-        <button
+        <ActionButton
+          loadingLabel={'Tuzilmoqda...'}
           type={'button'}
           disabled={!scope.selectionValid || scope.draftBusy}
           onClick={scope.handleComposeDraft}
@@ -86,7 +88,7 @@ export function view7(scope) {
           }
         >
           {scope.draftBusy ? 'Tuzilmoqda...' : 'Test qoralamasini tuzish'}
-        </button>
+        </ActionButton>
       }
     </div>
   );

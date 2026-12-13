@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 
 import { RefreshCw } from '../../../components/icons.js';
 import { AdminShell } from '../../../components/layout/admin-shell.js';
@@ -12,7 +13,8 @@ export function view4(scope) {
       title={'Sozlamalar'}
       subtitle={"Kirish paroli va maktab ma'lumotlari zaxirasini boshqaring."}
       actions={
-        <button
+        <ActionButton
+          loadingLabel={'Yuklanmoqda...'}
           type={'button'}
           onClick={scope.loadBackupInfo}
           className={
@@ -21,7 +23,7 @@ export function view4(scope) {
         >
           {<RefreshCw className={'h-3.5 w-3.5'} />}
           {<span>{'Yangilash'}</span>}
-        </button>
+        </ActionButton>
       }
     >
       {

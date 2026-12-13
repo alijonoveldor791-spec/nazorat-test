@@ -17,8 +17,9 @@ export function restoreTopics(value = []) {
       id: validId(t.id),
       grade: string(t.grade, 'Sinf', 60),
       subject: string(t.subject, 'Fan', 100),
+      ...(t.blockSectionType ? { blockSectionType: string(t.blockSectionType, "Bo'lim turi", 100) } : {}),
       name: string(t.name, 'Mavzu', 160),
-      quarter: integer(t.quarter, 'Chorak', 1, 4),
+      quarter: integer(t.quarter ?? 0, 'Chorak', 0, 4),
       version: integer(t.version, 'Mavzu versiyasi', 1, 1000000000),
       questions,
       ...Object.fromEntries(

@@ -12,6 +12,9 @@ export function checkFrontendBuild(root, report) {
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
   if (manifest['frontend/main.jsx']?.file !== 'main.js')
     report(manifestPath, 'barqaror main.js kirishi topilmadi');
+  const stylesPath = resolve(folder, 'styles.css');
+  if (!existsSync(stylesPath) || /@import\s/i.test(readFileSync(stylesPath, 'utf8')))
+    report(stylesPath, "yagona yig'ilgan CSS topilmadi yoki ichida @import qoldi");
   for (const item of Object.values(manifest)) {
     for (const resource of [item.file, ...(item.css || []), ...(item.assets || [])]) {
       if (!resource || !existsSync(resolve(folder, resource)))

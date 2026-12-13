@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 
 import { SafeContent } from '../../../components/ui/safe-content.jsx';
 import { LETTERS } from './shared.js';
@@ -31,7 +32,8 @@ export function view23(scope, i, q) {
         </div>
       }
       {
-        <button
+        <ActionButton
+          loadingLabel={'Almashtirilmoqda...'}
           type={'button'}
           disabled={scope.draftBusy}
           onClick={() => scope.handleReplaceDraftQuestion(i)}
@@ -40,7 +42,7 @@ export function view23(scope, i, q) {
           }
         >
           {'Shu mavzudan almashtirish'}
-        </button>
+        </ActionButton>
       }
     </article>
   );

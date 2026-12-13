@@ -5,11 +5,14 @@ import { BrowserRouter } from 'react-router-dom';
 import { App } from './app.jsx';
 import { ThemeProvider } from './components/theme-context.jsx';
 import { ToastProvider } from './components/toast-context.jsx';
+import { PageErrorBoundary } from './components/ui/page-error-boundary.jsx';
 createRoot(document.getElementById('app')).render(
   <BrowserRouter>
     <ThemeProvider>
       <ToastProvider>
-        <App />
+        <PageErrorBoundary>
+          <App />
+        </PageErrorBoundary>
       </ToastProvider>
     </ThemeProvider>
   </BrowserRouter>

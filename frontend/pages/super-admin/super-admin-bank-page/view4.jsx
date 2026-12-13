@@ -1,4 +1,5 @@
 // Katta ro'yxatning sahifalangan ko'rinishini yaratadi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 import { PaginatedCollection } from '../../../components/ui/paginated-collection.jsx';
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
 import { Fragment } from 'react';
@@ -27,7 +28,8 @@ export function view4(scope) {
             </button>
           }
           {
-            <button
+            <ActionButton
+              loadingLabel={'Saqlanmoqda...'}
               type={'button'}
               disabled={scope.reviewBusy}
               onClick={scope.handleSaveReview}
@@ -36,7 +38,7 @@ export function view4(scope) {
               }
             >
               {scope.reviewBusy ? 'Saqlanmoqda...' : 'Saqlash'}
-            </button>
+            </ActionButton>
           }
         </Fragment>
       }

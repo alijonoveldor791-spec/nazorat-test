@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 
 import { RefreshCw } from '../../../components/icons.js';
 export function view0(scope) {
@@ -21,7 +22,8 @@ export function view0(scope) {
         </p>
       }
       {
-        <button
+        <ActionButton
+          loadingLabel={'Bajarilmoqda...'}
           type={'button'}
           disabled={scope.refreshing}
           onClick={() => scope.refresh(scope.saved)}
@@ -31,7 +33,7 @@ export function view0(scope) {
         >
           {<RefreshCw className={`h-4 w-4 ${scope.refreshing ? 'animate-spin' : ''}`} />}
           {<span>{'Holatni yangilash'}</span>}
-        </button>
+        </ActionButton>
       }
     </div>
   );

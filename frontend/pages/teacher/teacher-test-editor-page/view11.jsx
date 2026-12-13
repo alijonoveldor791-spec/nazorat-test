@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 import { LoadingState } from '../../../components/ui/loading-state.jsx';
 import { Fragment } from 'react';
 import { Link } from '../../../lib/navigation.js';
@@ -62,7 +63,8 @@ export function view11(scope) {
                 </button>
               }
               {
-                <button
+                <ActionButton
+                  loadingLabel={'Saqlanmoqda...'}
                   type={'button'}
                   onClick={scope.handleSave}
                   disabled={scope.saving}
@@ -71,7 +73,7 @@ export function view11(scope) {
                   }
                 >
                   {scope.saving ? 'Saqlanmoqda...' : 'Tasdiqlash va saqlash'}
-                </button>
+                </ActionButton>
               }
             </Fragment>
           }

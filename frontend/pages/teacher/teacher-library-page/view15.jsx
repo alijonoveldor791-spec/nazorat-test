@@ -39,6 +39,7 @@ export function view15(scope) {
                 'w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950'
               }
             >
+              <option value={0}>Chorak belgilanmagan</option>
               {[1, 2, 3, 4].map((q) => (
                 <option key={q} value={q}>
                   {q}

@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../ui/action-button.jsx';
 
 import { Link } from '../../../lib/navigation.js';
 import { LogOut, Moon, Sun } from '../../icons.js';
@@ -34,7 +35,8 @@ export function view2(scope) {
         </div>
       }
       {
-        <button
+        <ActionButton
+          loadingLabel={'Chiqilmoqda...'}
           type={'button'}
           onClick={scope.handleLogout}
           className={
@@ -43,7 +45,7 @@ export function view2(scope) {
         >
           {<LogOut className={'h-3.5 w-3.5'} />}
           {<span>{'Chiqish'}</span>}
-        </button>
+        </ActionButton>
       }
     </div>
   );

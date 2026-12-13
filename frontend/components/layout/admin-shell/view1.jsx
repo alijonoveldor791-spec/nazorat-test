@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../ui/action-button.jsx';
 
 import { Copy } from '../../icons.js';
 export function view1(scope) {
@@ -15,7 +16,8 @@ export function view1(scope) {
         </p>
       }
       {scope.session.public_school_id && (
-        <button
+        <ActionButton
+          loadingLabel={'Nusxalanmoqda...'}
           type={'button'}
           onClick={scope.handleCopySchoolId}
           className={
@@ -24,7 +26,7 @@ export function view1(scope) {
         >
           {<span>{scope.session.public_school_id}</span>}
           {<Copy className={'h-3 w-3'} />}
-        </button>
+        </ActionButton>
       )}
     </div>
   );

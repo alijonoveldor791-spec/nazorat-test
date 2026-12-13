@@ -1,0 +1,166 @@
+/* Blok yig'ish kartalari, qidiruv, tanlov va jami natijani moslashuvchan joylashtiradi. */
+.block-builder-form {
+  padding: 24px;
+  border: 1px solid #cbd5e1;
+  border-radius: 20px;
+  background: var(--block-bg, #fff);
+  color: inherit;
+  display: grid;
+  gap: 20px;
+}
+.dark .block-builder-form {
+  --block-bg: #0f172a;
+  border-color: #334155;
+}
+.block-builder-form h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+.block-builder-form input:not([type='radio']),
+.block-builder-form select {
+  display: block;
+  width: 100%;
+  border: 1px solid #64748b;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  padding: 10px 12px;
+  margin-top: 6px;
+}
+.block-builder-form select option {
+  background: var(--block-bg, #fff);
+}
+.block-builder-form input:focus-visible,
+.block-source-option:focus-within {
+  outline: 2px solid #10b981;
+  outline-offset: 3px;
+}
+.block-builder-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.block-builder-sources {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.block-source-card {
+  border: 1px solid #64748b;
+  border-radius: 16px;
+  padding: 16px;
+  min-width: 0;
+}
+.block-source-card legend {
+  padding: 0 8px;
+  font-weight: 700;
+}
+.block-source-card:disabled {
+  opacity: 0.5;
+}
+.block-source-meta,
+.block-source-count,
+.block-summary-row,
+.block-summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.block-source-meta {
+  font-size: 13px;
+  color: #059669;
+}
+.block-source-list {
+  display: grid;
+  gap: 8px;
+  max-height: 230px;
+  overflow: auto;
+  padding: 8px 3px;
+  margin: 8px 0;
+}
+.block-source-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #64748b;
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+}
+.block-source-option > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.block-source-option small {
+  display: block;
+  margin-top: 4px;
+  opacity: 0.7;
+}
+.block-source-option.is-selected {
+  border-color: #10b981;
+  background: #10b98118;
+}
+.block-source-option input {
+  accent-color: #059669;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.block-source-count input {
+  max-width: 120px;
+}
+.block-muted {
+  font-size: 13px;
+  opacity: 0.65;
+  margin-top: 8px;
+}
+.block-builder-summary {
+  position: sticky;
+  top: 85px;
+  border: 1px solid #64748b;
+  border-radius: 16px;
+  padding: 20px;
+  display: grid;
+  gap: 16px;
+}
+.block-builder-summary h3 {
+  font-size: 18px;
+  font-weight: 700;
+}
+.block-summary-row {
+  font-size: 13px;
+}
+.block-summary-total {
+  border-top: 1px solid #64748b;
+  padding-top: 16px;
+  font-size: 18px;
+}
+.block-builder-submit {
+  background: #059669;
+  color: white;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-weight: 600;
+  justify-self: start;
+}
+.block-builder-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.block-builder-form [role='alert'] {
+  color: #ef4444;
+}
+@media (max-width: 800px) {
+  .block-builder-grid {
+    grid-template-columns: 1fr;
+  }
+  .block-builder-summary {
+    position: static;
+  }
+  .block-builder-form {
+    padding: 16px;
+  }
+}

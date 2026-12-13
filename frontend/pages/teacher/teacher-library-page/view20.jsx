@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 
 import { Modal } from '../../../components/ui/modal.jsx';
 import { QuestionEditorList } from '../../../components/teacher/question-editor-list.js';
@@ -38,7 +39,8 @@ export function view20(scope) {
                 </button>
               }
               {
-                <button
+                <ActionButton
+                  loadingLabel={'Saqlanmoqda...'}
                   type={'button'}
                   onClick={scope.handleSaveEditedTopicQuestion}
                   className={
@@ -46,7 +48,7 @@ export function view20(scope) {
                   }
                 >
                   {'Saqlash'}
-                </button>
+                </ActionButton>
               }
             </div>
           }

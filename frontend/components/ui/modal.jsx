@@ -2,6 +2,8 @@
 import { Fragment } from 'react';
 import { useEffect, useId } from 'react';
 import { useDialogFocus } from '../../hooks/use-dialog-focus.js';
+import { usePendingAction } from '../../hooks/use-pending-action.js';
+import { ActionButton } from './action-button.jsx';
 import { X } from '../icons.js';
 const SIZE_CLASSES = {
   sm: 'max-w-md',
@@ -9,7 +11,7 @@ const SIZE_CLASSES = {
   lg: 'max-w-3xl',
   xl: 'max-w-5xl',
 };
-export function Modal({ open, onClose, title, subtitle, size = 'md', children, footer }) {
+export function Modal({ open, onClose, title, subtitle, size = 'md', children, footer, busy = false }) {
   const titleId = useId();
   const dialogRef = useDialogFocus(open);
   useEffect(() => {
@@ -28,6 +30,7 @@ export function Modal({ open, onClose, title, subtitle, size = 'md', children, f
       tabIndex={-1}
       role={'dialog'}
       aria-modal={'true'}
+      aria-busy={busy}
       aria-labelledby={titleId}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -59,6 +62,7 @@ export function Modal({ open, onClose, title, subtitle, size = 'md', children, f
                 <button
                   type={'button'}
                   onClick={onClose}
+                  disabled={busy}
                   aria-label={'Oynani yopish'}
                   className={
                     'rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200'
@@ -95,11 +99,30 @@ export function ConfirmDialog({
   cancelLabel = 'Bekor qilish',
   danger = false,
   loading = false,
+  loadingLabel,
 }) {
+  const { pending, run, locked } = usePendingAction(onConfirm);
+  const busy = loading || pending;
+  const pendingLabel =
+    loadingLabel ||
+    (confirmLabel === "O'chirish"
+      ? "O'chirilmoqda..."
+      : confirmLabel === 'Tiklash'
+        ? 'Tiklanmoqda...'
+        : confirmLabel === 'Bloklash'
+          ? 'Bloklanmoqda...'
+          : confirmLabel === 'Faollashtirish'
+            ? 'Faollashtirilmoqda...'
+            : confirmLabel === 'Yaratish'
+              ? 'Yaratilmoqda...'
+              : confirmLabel === 'Bekor qilish'
+                ? 'Bekor qilinmoqda...'
+                : 'Bajarilmoqda...');
   return (
     <Modal
       open={open}
-      onClose={() => !loading && onClose()}
+      onClose={() => !loading && !locked.current && onClose()}
+      busy={busy}
       title={title}
       size={'sm'}
       footer={
@@ -107,7 +130,7 @@ export function ConfirmDialog({
           {
             <button
               type={'button'}
-              disabled={loading}
+              disabled={busy}
               onClick={onClose}
               className={
                 'rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
@@ -117,14 +140,15 @@ export function ConfirmDialog({
             </button>
           }
           {
-            <button
+            <ActionButton
               type={'button'}
-              disabled={loading}
-              onClick={onConfirm}
+              loading={busy}
+              loadingLabel={pendingLabel}
+              onClick={run}
               className={`rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors disabled:opacity-50 ${danger ? 'bg-red-600 hover:bg-red-700 dark:bg-red-600 dark:hover:bg-red-500' : 'bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500'}`}
             >
-              {loading ? 'Bajarilmoqda...' : confirmLabel}
-            </button>
+              {confirmLabel}
+            </ActionButton>
           }
         </Fragment>
       }

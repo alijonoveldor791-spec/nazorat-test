@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 
 import { FileUp } from '../../../components/icons.js';
 export function view6(scope) {
@@ -15,7 +16,8 @@ export function view6(scope) {
         />
       }
       {
-        <button
+        <ActionButton
+          loadingLabel={'Tayyorlanmoqda...'}
           type={'button'}
           onClick={scope.handlePreview}
           disabled={scope.previewBusy}
@@ -25,7 +27,7 @@ export function view6(scope) {
         >
           {<FileUp className={'h-3.5 w-3.5'} />}
           {<span>{scope.previewBusy ? 'Tahlil qilinmoqda...' : 'Faylni tahlil qilish'}</span>}
-        </button>
+        </ActionButton>
       }
     </div>
   );

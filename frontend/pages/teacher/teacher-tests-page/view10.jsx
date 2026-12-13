@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { sameDirection } from '../../../lib/direction-options.js';
 
 export function view10(scope) {
   return (
@@ -7,7 +8,7 @@ export function view10(scope) {
         .filter((c) =>
           !scope.assignDirection
             ? c.kind !== 'group'
-            : c.kind === 'group' && c.direction === scope.assignDirection
+            : c.kind === 'group' && sameDirection(c.direction, scope.assignDirection)
         )
         .map((c) => (
           <label

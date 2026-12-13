@@ -1,21 +1,24 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 
 import { BarChart3, Download, FileSpreadsheet, Printer } from '../../../components/icons.js';
 export function view0(scope) {
   return (
     <div className={'flex flex-wrap items-center gap-2 no-print'}>
       {
-        <button
+        <ActionButton
+          loadingLabel={'Bajarilmoqda...'}
           type={'button'}
           className={'results-secondary'}
           disabled={scope.loading}
           onClick={() => scope.refresh()}
         >
           {'Yangilash'}
-        </button>
+        </ActionButton>
       }
       {
-        <button
+        <ActionButton
+          loadingLabel={'Yuklanmoqda...'}
           type={'button'}
           onClick={scope.openAnalysis}
           disabled={scope.analysisBusy || !scope.testId}
@@ -26,10 +29,11 @@ export function view0(scope) {
         >
           {<BarChart3 className={'h-3.5 w-3.5'} />}
           {<span>{scope.analysisBusy ? 'Yuklanmoqda...' : 'Savollar tahlili'}</span>}
-        </button>
+        </ActionButton>
       }
       {
-        <button
+        <ActionButton
+          loadingLabel={'Tayyorlanmoqda...'}
           type={'button'}
           onClick={() => scope.handleExport(false)}
           disabled={scope.exportBusy}
@@ -39,10 +43,11 @@ export function view0(scope) {
         >
           {<Download className={'h-3.5 w-3.5'} />}
           {<span>{'CSV'}</span>}
-        </button>
+        </ActionButton>
       }
       {
-        <button
+        <ActionButton
+          loadingLabel={'Tayyorlanmoqda...'}
           type={'button'}
           onClick={() => scope.handleExport(true)}
           disabled={scope.exportBusy}
@@ -52,10 +57,11 @@ export function view0(scope) {
         >
           {<FileSpreadsheet className={'h-3.5 w-3.5'} />}
           {<span>{'Excel (.xlsx)'}</span>}
-        </button>
+        </ActionButton>
       }
       {
-        <button
+        <ActionButton
+          loadingLabel={'Tayyorlanmoqda...'}
           type={'button'}
           onClick={scope.handlePrint}
           disabled={scope.exportBusy}
@@ -65,7 +71,7 @@ export function view0(scope) {
         >
           {<Printer className={'h-3.5 w-3.5'} />}
           {<span>{'Chop etish'}</span>}
-        </button>
+        </ActionButton>
       }
     </div>
   );

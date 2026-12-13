@@ -1,4 +1,6 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { GroupDirectionPicker } from './group-direction-picker.jsx';
+import { ExistingGroupPicker } from './existing-group-picker.jsx';
 
 export function view6(scope) {
   return (
@@ -9,6 +11,7 @@ export function view6(scope) {
           {
             <select
               value={scope.formKind}
+              disabled={scope.directionBusy || scope.saving}
               onChange={(e) => scope.setFormKind(e.target.value)}
               className={
                 'w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white'
@@ -20,28 +23,8 @@ export function view6(scope) {
           }
         </label>
       }
-      {scope.formKind === 'group' && (
-        <label className={'block space-y-1.5'}>
-          {
-            <span className={'text-sm font-medium text-slate-700 dark:text-slate-300'}>
-              {"Yo'nalish nomi"}
-            </span>
-          }
-          {
-            <input
-              type={'text'}
-              required={true}
-              maxLength={100}
-              value={scope.formDirection}
-              onChange={(e) => scope.setFormDirection(e.target.value)}
-              placeholder={'Masalan: Matematika - Fizika'}
-              className={
-                'w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white'
-              }
-            />
-          }
-        </label>
-      )}
+      {scope.formKind === 'group' && <ExistingGroupPicker scope={scope} />}
+      {scope.formKind === 'group' && <GroupDirectionPicker scope={scope} />}
       {
         <label className={'block space-y-1.5'}>
           {<span className={'text-sm font-medium text-slate-700 dark:text-slate-300'}>{'Nom'}</span>}

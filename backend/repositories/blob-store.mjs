@@ -7,6 +7,8 @@ import { fail } from '../lib/http.mjs';
 
 const SCOPED_STORES = new Set([
   'school-topics',
+  'school-directions',
+  'school-block-drafts',
   'shared-origins',
   'classes',
   'tests',

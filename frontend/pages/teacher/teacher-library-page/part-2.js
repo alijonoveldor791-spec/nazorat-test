@@ -1,4 +1,5 @@
 // Sahifaning holati, hodisalari yoki natijaviy ko'rinishini tayyorlaydi.
+import { usePendingAction } from '../../../hooks/use-pending-action.js';
 import { subjectOptions, subjectKey } from '../../../lib/subject-options.js';
 import { ApiError, adminApi, adminPost } from '../../../lib/api.js';
 export function usePart2(scope) {
@@ -24,6 +25,9 @@ export function usePart2(scope) {
       scope.toast(err instanceof ApiError ? err.message : "Mavzu yaratib bo'lmadi.", true);
     }
   };
+  const pendingAction = usePendingAction(scope.handleCreateTopic);
+  scope.handleCreateTopic = pendingAction.run;
+  scope.creatingTopic = pendingAction.pending;
   scope.handleGeneratePrompt = (e) => {
     e.preventDefault();
     if (!scope.promptTopic) return;

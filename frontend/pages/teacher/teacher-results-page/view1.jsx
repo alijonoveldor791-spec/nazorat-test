@@ -1,4 +1,5 @@
 // Tanlangan filtrlar bo'yicha so'nggi beshta test va katalogni ko'rsatadi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 
 export function view1(scope) {
   const rows = scope.loading ? [] : scope.summary?.recent || [];
@@ -8,14 +9,15 @@ export function view1(scope) {
         <div className={'results-section-heading'}>
           {<h2>{"So'nggi testlar"}</h2>}
           {
-            <button
+            <ActionButton
+              loadingLabel={'Bajarilmoqda...'}
               type={'button'}
               onClick={() => scope.refresh()}
               disabled={scope.loading}
               className={'results-link'}
             >
               {'Yangilash'}
-            </button>
+            </ActionButton>
           }
         </div>
       }

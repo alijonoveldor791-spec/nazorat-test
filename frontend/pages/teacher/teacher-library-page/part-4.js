@@ -1,4 +1,5 @@
 // Sahifaning holati, hodisalari yoki natijaviy ko'rinishini tayyorlaydi.
+import { usePendingAction } from '../../../hooks/use-pending-action.js';
 import { useMemo } from 'react';
 import { ApiError, adminApi, adminPost, getToken } from '../../../lib/api.js';
 import { downloadBlob } from '../../../lib/format.js';
@@ -71,6 +72,9 @@ export function usePart4(scope) {
       scope.toast(err instanceof ApiError ? err.message : 'Onlayn berishda xato yuz berdi.', true);
     }
   };
+  const pendingAction = usePendingAction(scope.handlePublishOnline);
+  scope.handlePublishOnline = pendingAction.run;
+  scope.publishing = pendingAction.pending;
   scope.handleDeleteSavedTest = async () => {
     if (!scope.deleteTestId) return;
     try {
@@ -85,6 +89,41 @@ export function usePart4(scope) {
     }
   };
   scope.totalBankQuestions = useMemo(() => scope.topics.reduce((sum, t) => sum + t.count, 0), [scope.topics]);
+  scope.handleDeleteTopic = async () => {
+    const topic = scope.deleteTopic;
+    if (!topic || scope.deleteTopicBusy) return;
+    scope.setDeleteTopicBusy(true);
+    try {
+      await adminApi(`topics/${encodeURIComponent(topic.id)}`, {
+        method: 'DELETE',
+        body: JSON.stringify({ version: topic.version }),
+      });
+      scope.handleUnselectTopic(topic.id);
+      scope.setAmounts((previous) => {
+        const next = { ...previous };
+        delete next[topic.id];
+        return next;
+      });
+      if (scope.inspectTopicData?.id === topic.id) {
+        scope.setInspectTopicData(null);
+        scope.setEditingQuestion(null);
+      }
+      if (scope.importTopicData?.id === topic.id) scope.setImportTopicData(null);
+      if (scope.promptTopic?.id === topic.id) scope.setPromptTopic(null);
+      if (scope.draft?.topics?.some((row) => row.id === topic.id)) scope.setDraft(null);
+      scope.setDeleteTopic(null);
+      scope.toast("Mavzu va uning savollari o'chirildi.");
+      await scope.loadData();
+    } catch (err) {
+      scope.toast(err instanceof ApiError ? err.message : "Mavzuni o'chirib bo'lmadi.", true);
+      if (err instanceof ApiError && [404, 409].includes(err.status)) {
+        scope.setDeleteTopic(null);
+        await scope.loadData();
+      }
+    } finally {
+      scope.setDeleteTopicBusy(false);
+    }
+  };
   return {
     done: true,
     value: view28(scope),

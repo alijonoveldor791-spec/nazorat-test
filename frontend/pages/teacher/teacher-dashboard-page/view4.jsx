@@ -1,11 +1,13 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 import { Fragment } from 'react';
 import { Download, RotateCcw, Trash2 } from '../../../components/icons.js';
 export function view4(scope) {
   return (
     <Fragment>
       {
-        <button
+        <ActionButton
+          loadingLabel={'Tayyorlanmoqda...'}
           type={'button'}
           onClick={() => scope.handleDownloadWord(scope.detailRow.id)}
           className={
@@ -14,10 +16,11 @@ export function view4(scope) {
         >
           {<Download className={'h-3.5 w-3.5'} />}
           {<span>{'Word (.docx)'}</span>}
-        </button>
+        </ActionButton>
       }
       {
-        <button
+        <ActionButton
+          loadingLabel={'Ruxsat berilmoqda...'}
           type={'button'}
           onClick={() => scope.handleAllowRetake(scope.detailRow.id)}
           className={
@@ -26,7 +29,7 @@ export function view4(scope) {
         >
           {<RotateCcw className={'h-3.5 w-3.5'} />}
           {<span>{'Qayta topshirishga ruxsat'}</span>}
-        </button>
+        </ActionButton>
       }
       {
         <button

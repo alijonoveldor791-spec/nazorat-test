@@ -1,5 +1,7 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 import { LibraryWorkspace } from './library-workspace.jsx';
+import { LibraryCreateTest } from './library-create-test.jsx';
 import { Fragment } from 'react';
 import { Plus, RefreshCw } from '../../../components/icons.js';
 import { AdminShell } from '../../../components/layout/admin-shell.js';
@@ -19,8 +21,16 @@ export function view28(scope) {
       subtitle={'Maktab mavzulari, chorak testlari va tayyor bankni boshqarish.'}
       actions={
         <div className={'flex flex-wrap items-center gap-2'}>
+          <button
+            type="button"
+            onClick={() => scope.setCreateTestOpen(true)}
+            className="rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+          >
+            Test yaratish
+          </button>
           {
-            <button
+            <ActionButton
+              loadingLabel={'Yuklanmoqda...'}
               type={'button'}
               onClick={scope.loadData}
               disabled={scope.loading}
@@ -30,7 +40,7 @@ export function view28(scope) {
             >
               {<RefreshCw className={scope.loading ? 'h-3.5 w-3.5 animate-spin' : 'h-3.5 w-3.5'} />}
               {<span>{'Yangilash'}</span>}
-            </button>
+            </ActionButton>
           }
           {
             <button
@@ -51,16 +61,29 @@ export function view28(scope) {
       }
     >
       <LibraryWorkspace scope={scope} />
+      {scope.createTestOpen && (
+        <LibraryCreateTest
+          subject={scope.subjectFilter}
+          toast={scope.toast}
+          onClose={() => scope.setCreateTestOpen(false)}
+          onSaved={() => {
+            scope.setCreateTestOpen(false);
+            scope.loadData();
+          }}
+        />
+      )}
       {
         <Modal
           open={scope.newTopicOpen}
-          onClose={() => scope.setNewTopicOpen(false)}
+          busy={scope.creatingTopic}
+          onClose={() => !scope.creatingTopic && scope.setNewTopicOpen(false)}
           title={'Yangi mavzu'}
           footer={
             <Fragment>
               {
                 <button
                   type={'button'}
+                  disabled={scope.creatingTopic}
                   onClick={() => scope.setNewTopicOpen(false)}
                   className={
                     'rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium dark:border-slate-700'
@@ -70,7 +93,9 @@ export function view28(scope) {
                 </button>
               }
               {
-                <button
+                <ActionButton
+                  loading={scope.creatingTopic}
+                  loadingLabel="Yaratilmoqda..."
                   type={'submit'}
                   form={'new-topic-form'}
                   className={
@@ -78,7 +103,7 @@ export function view28(scope) {
                   }
                 >
                   {'Yaratish'}
-                </button>
+                </ActionButton>
               }
             </Fragment>
           }
@@ -118,7 +143,8 @@ export function view28(scope) {
                 </button>
               }
               {
-                <button
+                <ActionButton
+                  loadingLabel={'Saqlanmoqda...'}
                   type={'button'}
                   disabled={scope.draftBusy}
                   onClick={scope.handleSaveDraft}
@@ -127,7 +153,7 @@ export function view28(scope) {
                   }
                 >
                   {'Qoralamani saqlash'}
-                </button>
+                </ActionButton>
               }
             </Fragment>
           }
@@ -138,13 +164,15 @@ export function view28(scope) {
       {
         <Modal
           open={Boolean(scope.publishTestId)}
-          onClose={() => scope.setPublishTestId(null)}
+          busy={scope.publishing}
+          onClose={() => !scope.publishing && scope.setPublishTestId(null)}
           title={'Onlayn berish'}
           footer={
             <Fragment>
               {
                 <button
                   type={'button'}
+                  disabled={scope.publishing}
                   onClick={() => scope.setPublishTestId(null)}
                   className={
                     'rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium dark:border-slate-700'
@@ -154,7 +182,9 @@ export function view28(scope) {
                 </button>
               }
               {
-                <button
+                <ActionButton
+                  loading={scope.publishing}
+                  loadingLabel="Faollashtirilmoqda..."
                   type={'submit'}
                   form={'publish-online-form'}
                   className={
@@ -162,7 +192,7 @@ export function view28(scope) {
                   }
                 >
                   {'Faollashtirish'}
-                </button>
+                </ActionButton>
               }
             </Fragment>
           }
@@ -171,6 +201,16 @@ export function view28(scope) {
         </Modal>
       }
       {view27(scope)}
+      <ConfirmDialog
+        open={Boolean(scope.deleteTopic)}
+        onClose={() => scope.setDeleteTopic(null)}
+        onConfirm={scope.handleDeleteTopic}
+        title={"Mavzuni o'chirish"}
+        message={`"${scope.deleteTopic?.name || ''}" mavzusi va undagi ${scope.deleteTopic?.count || 0} ta savol o'chiriladi. Avval tuzilgan testlar va natijalar saqlanadi. Davom etasizmi?`}
+        confirmLabel="O'chirish"
+        danger
+        loading={scope.deleteTopicBusy}
+      />
       {
         <ConfirmDialog
           open={Boolean(scope.deleteTestId)}

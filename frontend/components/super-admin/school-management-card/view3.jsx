@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../ui/action-button.jsx';
 
 export function view3(scope) {
   return (
@@ -34,7 +35,9 @@ export function view3(scope) {
         />
       }
       {
-        <button
+        <ActionButton
+          loading={scope.busy}
+          loadingLabel="Saqlanmoqda..."
           type={'submit'}
           disabled={scope.busy}
           className={
@@ -42,7 +45,7 @@ export function view3(scope) {
           }
         >
           {'Adminni saqlash'}
-        </button>
+        </ActionButton>
       }
     </form>
   );

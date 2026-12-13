@@ -16,7 +16,8 @@ export function view12(scope) {
         <div className={'flex flex-wrap items-center justify-between gap-3'}>
           {
             <h2 className={'font-display text-lg font-bold text-slate-900 dark:text-white'}>
-              {'Saqlangan testlar ('}
+              {scope.savedTestsTitle || 'Saqlangan testlar'}
+              {' ('}
               {scope.filteredSavedTests.length}
               {')'}
             </h2>

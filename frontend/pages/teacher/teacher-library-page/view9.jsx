@@ -22,6 +22,12 @@ export function view9(scope, i, t, qCount, own) {
         )}
       </div>
       <h3 className="mt-1 text-base font-bold">{t.title}</h3>
+      {t.subject && <p className="mt-1 text-sm">Fan: {t.subject}</p>}
+      {t.description && (
+        <p className="mt-2 whitespace-pre-wrap break-words text-sm text-slate-500 dark:text-slate-400">
+          Izoh: {t.description}
+        </p>
+      )}
       <div className="library-tags">
         <span>{qCount} savol</span>
         {t.composition?.topics?.length ? (

@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 
 import { Download, Eye } from '../../../components/icons.js';
 export function view3(scope, r) {
@@ -7,7 +8,8 @@ export function view3(scope, r) {
       {
         <div className={'inline-flex items-center gap-1.5'}>
           {
-            <button
+            <ActionButton
+              loadingLabel={'Yuklanmoqda...'}
               type={'button'}
               onClick={() => scope.openDetail(r.id)}
               className={
@@ -16,10 +18,11 @@ export function view3(scope, r) {
             >
               {<Eye className={'h-3.5 w-3.5'} />}
               {<span>{"Ko'rish"}</span>}
-            </button>
+            </ActionButton>
           }
           {
-            <button
+            <ActionButton
+              loadingLabel={'Tayyorlanmoqda...'}
               type={'button'}
               onClick={() => scope.handleDownloadWord(r.id)}
               aria-label={'Word yuklab olish'}
@@ -29,7 +32,7 @@ export function view3(scope, r) {
               }
             >
               {<Download className={'h-3.5 w-3.5'} />}
-            </button>
+            </ActionButton>
           }
         </div>
       }

@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 import { Fragment } from 'react';
 import { Modal } from '../../../components/ui/modal.jsx';
 import { QuestionEditorList } from '../../../components/teacher/question-editor-list.js';
@@ -24,7 +25,8 @@ export function view22(scope) {
             </button>
           }
           {
-            <button
+            <ActionButton
+              loadingLabel={'Saqlanmoqda...'}
               type={'button'}
               onClick={scope.handleCommitImport}
               className={
@@ -34,7 +36,7 @@ export function view22(scope) {
               {"Tanlanganlarni bazaga qo'shish ("}
               {scope.importSelected.size}
               {')'}
-            </button>
+            </ActionButton>
           }
         </Fragment>
       }

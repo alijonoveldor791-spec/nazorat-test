@@ -1,4 +1,5 @@
 // Katta ro'yxatning sahifalangan ko'rinishini yaratadi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 import { PaginatedCollection } from '../../../components/ui/paginated-collection.jsx';
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
 
@@ -29,7 +30,8 @@ export function view24(scope) {
             </label>
           }
           {
-            <button
+            <ActionButton
+              loadingLabel={'Qayta tuzilmoqda...'}
               type={'button'}
               disabled={scope.draftBusy}
               onClick={scope.handleRegenerateDraft}
@@ -38,7 +40,7 @@ export function view24(scope) {
               }
             >
               {'Testni qayta tuzish'}
-            </button>
+            </ActionButton>
           }
         </div>
       }

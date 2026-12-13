@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 
 import { Eye } from '../../../components/icons.js';
 import { formatDateTime, percent } from '../../../lib/format.js';
@@ -41,7 +42,8 @@ export function view1(scope, row) {
       {
         <td className={'py-3 text-right'}>
           {
-            <button
+            <ActionButton
+              loadingLabel={'Yuklanmoqda...'}
               type={'button'}
               onClick={() => scope.openDetail(row.id)}
               disabled={scope.detailLoading}
@@ -51,7 +53,7 @@ export function view1(scope, row) {
             >
               {<Eye className={'h-3.5 w-3.5'} />}
               {<span>{"Ko'rish"}</span>}
-            </button>
+            </ActionButton>
           }
         </td>
       }

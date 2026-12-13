@@ -16,6 +16,24 @@ export function view5(scope) {
         >
           {
             <tr>
+              <th className="px-4 py-3 no-print">
+                <input
+                  type="checkbox"
+                  aria-label="Sahifadagi barcha natijalarni tanlash"
+                  disabled={!scope.selectableResults.length || scope.bulkBusy || scope.selectionBusy}
+                  checked={
+                    scope.selectableResults.length > 0 &&
+                    scope.selectableResults.every((row) => scope.selectedResults.has(row.id))
+                  }
+                  ref={(node) => {
+                    if (node)
+                      node.indeterminate =
+                        scope.selectableResults.some((row) => scope.selectedResults.has(row.id)) &&
+                        !scope.selectableResults.every((row) => scope.selectedResults.has(row.id));
+                  }}
+                  onChange={(event) => scope.togglePageResults(event.target.checked)}
+                />
+              </th>
               {<th className={'px-4 py-3'}>{'No'}</th>}
               {<th className={'px-4 py-3'}>{"O'quvchi"}</th>}
               {<th className={'px-4 py-3'}>{'Sinf'}</th>}

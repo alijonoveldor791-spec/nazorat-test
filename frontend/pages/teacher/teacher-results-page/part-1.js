@@ -105,6 +105,11 @@ export function usePart1(scope) {
       });
       scope.setDeleteTarget(null);
       scope.setDetailRow(null);
+      scope.setSelectedResults((previous) => {
+        const next = new Map(previous);
+        next.delete(scope.deleteTarget);
+        return next;
+      });
       scope.toast("Natija o'chirildi.");
       await Promise.all([scope.loadResults(), scope.loadMetadata()]);
     } catch (err) {

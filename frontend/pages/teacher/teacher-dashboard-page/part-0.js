@@ -5,6 +5,7 @@ import { useAdminSession } from '../../../hooks/use-admin-session.js';
 import { useToast } from '../../../components/toast-context.jsx';
 import { ApiError, adminApi, getToken } from '../../../lib/api.js';
 import { downloadBlob, percent } from '../../../lib/format.js';
+const TASHKENT_DATE = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tashkent' });
 export function usePart0(scope) {
   ({ session: scope.session, loading: scope.sessionLoading } = useAdminSession('teacher'));
   ({ toast: scope.toast } = useToast());
@@ -39,14 +40,9 @@ export function usePart0(scope) {
     }
   }, [scope.sessionLoading, scope.session, scope.loadData]);
   scope.metrics = useMemo(() => {
-    const todayDate = new Date().toLocaleDateString('en-CA', {
-      timeZone: 'Asia/Tashkent',
-    });
+    const todayDate = TASHKENT_DATE.format(new Date());
     const todayCount = scope.results.filter(
-      (r) =>
-        new Date(r.time).toLocaleDateString('en-CA', {
-          timeZone: 'Asia/Tashkent',
-        }) === todayDate
+      (r) => TASHKENT_DATE.format(new Date(r.time)) === todayDate
     ).length;
     const activeTestsCount = scope.tests.filter((t) => t.status === 'active').length;
     const avg = scope.results.length

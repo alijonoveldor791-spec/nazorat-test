@@ -6,6 +6,8 @@ import { norm } from '../lib/identity.mjs';
 import { fail } from '../lib/http.mjs';
 import { classValid } from '../lib/validate.mjs';
 import { currentAccess } from '../lib/access-context.mjs';
+import { registerDirection } from './direction-service.mjs';
+import { sameDirection } from '../lib/direction-name.mjs';
 
 export async function listClasses(fresh = false) {
   const [explicit, tests] = await Promise.all([classesRepo.list(fresh), testsRepo.list(fresh)]);
@@ -38,18 +40,24 @@ export async function saveClass(payload, id) {
         c.id !== row.id &&
         norm(c.name) === norm(row.name) &&
         (c.kind || 'class') === row.kind &&
-        norm(c.direction || '') === norm(row.direction)
+        sameDirection(c.direction, row.direction)
     )
   )
     fail('Bu sinf yoki guruh nomi mavjud.');
   if (
     old &&
-    ((old.kind || 'class') !== row.kind || (old.direction || '') !== row.direction) &&
+    ((old.kind || 'class') !== row.kind || !sameDirection(old.direction, row.direction)) &&
     (await testsRepo.list(true)).some((t) => t.classIds.includes(row.id))
   )
     fail(
       "Biriktirilgan testlar bor. Tur yoki yo'nalishni o'zgartirishdan avval biriktirishlarni tahrirlang."
     );
+  if (old?.kind === 'group' && old.direction) await registerDirection({ name: old.direction });
+  if (row.kind === 'group') {
+    const direction = await registerDirection({ name: row.direction });
+    row.direction =
+      old?.kind === 'group' && sameDirection(old.direction, row.direction) ? old.direction : direction.name;
+  }
   await classesRepo.save(row);
   if (old && old.name !== row.name)
     for (const test of await testsRepo.list(true)) {
@@ -67,6 +75,8 @@ export async function saveClass(payload, id) {
 export async function deleteClass(id) {
   const classes = await listClasses(true);
   if (!classes.some((c) => c.id === id)) fail('Sinf topilmadi.', 404);
+  const old = classes.find((row) => row.id === id);
+  if (old?.kind === 'group' && old.direction) await registerDirection({ name: old.direction });
   for (const test of await testsRepo.list(true)) {
     if (!test.classIds.includes(id)) continue;
     const classIds = test.classIds.filter((key) => key !== id);

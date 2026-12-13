@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 
 import { ApiError, adminPost } from '../../../lib/api.js';
 export function view13(scope, st) {
@@ -25,7 +26,8 @@ export function view13(scope, st) {
         </button>
       }
       {
-        <button
+        <ActionButton
+          loadingLabel={'Tayyorlanmoqda...'}
           type={'button'}
           disabled={!scope.bankAccess.permissions?.docx}
           onClick={() => scope.handleDownloadDocument(st.id, 'docx', true)}
@@ -34,10 +36,11 @@ export function view13(scope, st) {
           }
         >
           {'Word'}
-        </button>
+        </ActionButton>
       }
       {
-        <button
+        <ActionButton
+          loadingLabel={'Tayyorlanmoqda...'}
           type={'button'}
           disabled={!scope.bankAccess.permissions?.pdf}
           onClick={() => scope.handleDownloadDocument(st.id, 'pdf', true)}
@@ -46,10 +49,11 @@ export function view13(scope, st) {
           }
         >
           {'PDF'}
-        </button>
+        </ActionButton>
       }
       {
-        <button
+        <ActionButton
+          loadingLabel={'Tayyorlanmoqda...'}
           type={'button'}
           disabled={!scope.bankAccess.permissions?.key}
           onClick={() => scope.handleDownloadDocument(st.id, 'key', true)}
@@ -58,7 +62,7 @@ export function view13(scope, st) {
           }
         >
           {'Javoblar kaliti'}
-        </button>
+        </ActionButton>
       }
     </div>
   );

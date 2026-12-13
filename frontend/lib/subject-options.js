@@ -2,6 +2,7 @@
 export const subjectKey = (value) =>
   String(value || '')
     .trim()
+    .replace(/[‘’ʻʼ`]/g, "'")
     .replace(/\s+/g, ' ')
     .toLocaleLowerCase('uz');
 export function subjectOptions(topics = [], tests = []) {

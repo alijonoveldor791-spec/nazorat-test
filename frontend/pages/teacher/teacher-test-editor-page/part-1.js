@@ -1,10 +1,12 @@
 // Sahifaning holati, hodisalari yoki natijaviy ko'rinishini tayyorlaydi.
 import { useMemo } from 'react';
 import { adminApi } from '../../../lib/api.js';
+import { sameDirection } from '../../../lib/direction-options.js';
 export function usePart1(scope) {
   scope.visibleClasses = useMemo(() => {
     return scope.classes.filter((c) => {
-      if (c.kind === 'group') return scope.forGroup && (!scope.direction || c.direction === scope.direction);
+      if (c.kind === 'group')
+        return scope.forGroup && (!scope.direction || sameDirection(c.direction, scope.direction));
       return scope.forClass;
     });
   }, [scope.classes, scope.forClass, scope.forGroup, scope.direction]);

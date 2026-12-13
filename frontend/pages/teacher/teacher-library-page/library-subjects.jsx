@@ -24,16 +24,18 @@ export function LibrarySubjects({ scope, value, onChange }) {
             ))}
           </select>
         </label>
-        <button
-          type="button"
-          className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white"
-          onClick={() => {
-            scope.setNtSubject(value);
-            scope.setNewTopicOpen(true);
-          }}
-        >
-          {value ? `${value}: mavzu qo'shish` : "Fan yoki mavzu qo'shish"}
-        </button>
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white"
+            onClick={() => {
+              scope.setNtSubject(value);
+              scope.setNewTopicOpen(true);
+            }}
+          >
+            {value ? `${value}: mavzu qo'shish` : "Fan yoki mavzu qo'shish"}
+          </button>
+        </div>
       </div>
       <p className="text-xs text-slate-500 dark:text-slate-400">
         {value

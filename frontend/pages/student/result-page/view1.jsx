@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 
 import { RefreshCw, Trash2 } from '../../../components/icons.js';
 import { clearStoredResult } from '../../../lib/attempt-storage.js';
@@ -6,7 +7,8 @@ export function view1(scope) {
   return (
     <div className={'flex items-center gap-2'}>
       {
-        <button
+        <ActionButton
+          loadingLabel={'Bajarilmoqda...'}
           type={'button'}
           disabled={scope.refreshing}
           onClick={() => scope.refresh(scope.saved)}
@@ -16,7 +18,7 @@ export function view1(scope) {
         >
           {<RefreshCw className={`h-3.5 w-3.5 ${scope.refreshing ? 'animate-spin' : ''}`} />}
           {<span>{'Yangilash'}</span>}
-        </button>
+        </ActionButton>
       }
       {
         <button

@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 
 import { ChevronDown } from '../../../components/icons.js';
 import { formatDateTime } from '../../../lib/format.js';
@@ -32,6 +33,9 @@ export function view2(scope, idx, topic) {
               {topic.name}
             </h3>
           }
+          {topic.blockSectionType && (
+            <p className="text-xs text-slate-500 dark:text-slate-400">{topic.blockSectionType}</p>
+          )}
           {
             <p className={'mt-0.5 text-xs text-slate-500 dark:text-slate-400'}>
               {
@@ -46,7 +50,8 @@ export function view2(scope, idx, topic) {
         </div>
       }
       {
-        <button
+        <ActionButton
+          loadingLabel={'Yuklanmoqda...'}
           type={'button'}
           onClick={() => scope.openInspectTopic(topic.id)}
           className={
@@ -55,7 +60,7 @@ export function view2(scope, idx, topic) {
         >
           {<span>{'Savollar'}</span>}
           {<ChevronDown className={'h-3.5 w-3.5'} />}
-        </button>
+        </ActionButton>
       }
     </div>
   );

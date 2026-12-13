@@ -37,6 +37,11 @@ const TEACHER_NAV = [
     icon: BookOpen,
   },
   {
+    to: '/oqituvchi/blok-test',
+    label: 'Blok test yaratish',
+    icon: ClipboardList,
+  },
+  {
     to: '/oqituvchi/sozlamalar',
     label: 'Sozlamalar',
     icon: Settings,

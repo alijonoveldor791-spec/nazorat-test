@@ -1,4 +1,5 @@
 // Sahifaning holati, hodisalari yoki natijaviy ko'rinishini tayyorlaydi.
+import { directionOptions } from '../../../lib/direction-options.js';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from '../../../lib/navigation.js';
 import { useAdminSession } from '../../../hooks/use-admin-session.js';
@@ -12,6 +13,7 @@ export function usePart0(scope) {
   [scope.searchParams] = useSearchParams();
   scope.testId = scope.searchParams.get('id');
   [scope.classes, scope.setClasses] = useState([]);
+  [scope.directionCatalogue, scope.setDirectionCatalogue] = useState([]);
   [scope.loading, scope.setLoading] = useState(true);
   [scope.saving, scope.setSaving] = useState(false);
   [scope.title, scope.setTitle] = useState('');
@@ -46,8 +48,9 @@ export function usePart0(scope) {
   scope.loadData = useCallback(async () => {
     scope.setLoading(true);
     try {
-      const cls = await adminApi('classes');
+      const [cls, directions] = await Promise.all([adminApi('classes'), adminApi('directions')]);
       scope.setClasses(cls);
+      scope.setDirectionCatalogue(directions);
       if (scope.testId) {
         const test = await adminApi(`tests/${encodeURIComponent(scope.testId)}`);
         scope.setTitle(test.title || '');
@@ -84,9 +87,11 @@ export function usePart0(scope) {
   }, [scope.sessionLoading, scope.session, scope.loadData]);
   scope.groupDirections = useMemo(
     () =>
-      Array.from(
-        new Set(scope.classes.filter((c) => c.kind === 'group' && c.direction).map((c) => c.direction))
-      ).sort((a, b) => a.localeCompare(b, 'uz')),
-    [scope.classes]
+      directionOptions([
+        scope.direction,
+        ...scope.directionCatalogue.map((row) => row.name),
+        ...scope.classes.filter((c) => c.kind === 'group').map((c) => c.direction),
+      ]),
+    [scope.classes, scope.directionCatalogue, scope.direction]
   );
 }

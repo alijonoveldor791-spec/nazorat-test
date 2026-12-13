@@ -12,7 +12,7 @@ import { object, string, questionsValid, settingsValid, scheduleValid } from '..
 import { parseAiken, toAiken } from '../lib/aiken-parser.mjs';
 import { status, testMeta } from '../lib/test-status.mjs';
 import { currentAccess } from '../lib/access-context.mjs';
-import { testCodeFor } from './test-code-service.mjs';
+import { testCodeFor, testCodesFor } from './test-code-service.mjs';
 import { requireOrigin } from './bank-policy-service.mjs';
 
 async function adminMeta(test) {
@@ -104,6 +104,7 @@ export async function saveTest(payload, id) {
     testType,
     direction,
     classIds,
+    ...(old?.description !== undefined ? { description: old.description } : {}),
     grades: classIds.map((id) => classes.find((c) => c.id === id).name),
     questions,
     settings: {
@@ -132,9 +133,12 @@ export async function saveTest(payload, id) {
   return adminMeta(test);
 }
 export async function listTests() {
-  return Promise.all(
-    (await testsRepo.list(true)).sort((a, b) => b.created.localeCompare(a.created)).map(adminMeta)
-  );
+  const tests = (await testsRepo.list(true)).sort((a, b) => b.created.localeCompare(a.created));
+  const codes = await testCodesFor(tests);
+  return tests.map((test) => ({
+    ...testMeta(test),
+    ...(codes.has(test.id) ? { testCode: codes.get(test.id) } : {}),
+  }));
 }
 export async function publicTests(classId, grade) {
   if (!classId && grade) classId = (await listClasses()).find((c) => norm(c.name) === norm(grade))?.id;

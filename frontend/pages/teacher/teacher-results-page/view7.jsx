@@ -3,6 +3,7 @@ import { LoadingState } from '../../../components/ui/loading-state.jsx';
 import { EmptyState } from '../../../components/ui/empty-state.jsx';
 import { view5 } from './view5.jsx';
 import { view6 } from './view6.jsx';
+import { ResultSelection } from './result-selection.jsx';
 export function view7(scope) {
   return (
     <section
@@ -10,6 +11,7 @@ export function view7(scope) {
         'rounded-2xl border border-slate-200 bg-white overflow-hidden dark:border-slate-800 dark:bg-slate-900'
       }
     >
+      <ResultSelection scope={scope} />
       {scope.loading ? (
         <LoadingState label={"Ma'lumotlar yuklanmoqda..."} />
       ) : scope.error ? (

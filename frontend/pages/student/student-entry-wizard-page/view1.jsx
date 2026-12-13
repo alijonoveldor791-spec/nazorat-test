@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 
 import { CheckCircle2 } from '../../../components/icons.js';
 export function view1(scope) {
@@ -80,7 +81,8 @@ export function view1(scope) {
           }
         </div>
       ) : (
-        <button
+        <ActionButton
+          loadingLabel={'Bajarilmoqda...'}
           type={'button'}
           disabled={scope.busy}
           onClick={scope.handleResolve}
@@ -89,7 +91,7 @@ export function view1(scope) {
           }
         >
           {scope.busy ? 'Tekshirilmoqda...' : 'Kodlarni tekshirish'}
-        </button>
+        </ActionButton>
       )}
     </div>
   );

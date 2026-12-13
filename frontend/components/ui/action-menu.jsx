@@ -39,7 +39,8 @@ export function ActionMenu({ label, children }) {
           id={id}
           className="library-action-popover"
           onClick={(event) => {
-            if (event.target.closest('button')) setOpen(false);
+            const button = event.target.closest('button');
+            if (button && !button.hasAttribute('data-pending-action')) setOpen(false);
           }}
         >
           {children}

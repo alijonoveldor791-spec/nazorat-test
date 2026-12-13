@@ -59,13 +59,22 @@ export function view9(scope) {
       {
         <Modal
           open={scope.editorOpen}
-          onClose={() => scope.setEditorOpen(false)}
-          title={scope.editingClass ? 'Sinfni tahrirlash' : "Sinf yoki guruh qo'shish"}
+          onClose={() => {
+            if (!scope.directionBusy && !scope.saving) scope.setEditorOpen(false);
+          }}
+          title={
+            scope.editingClass
+              ? scope.formKind === 'group'
+                ? 'Guruhni tahrirlash'
+                : 'Sinfni tahrirlash'
+              : "Sinf yoki guruh qo'shish"
+          }
           footer={
             <Fragment>
               {
                 <button
                   type={'button'}
+                  disabled={scope.directionBusy || scope.saving}
                   onClick={() => scope.setEditorOpen(false)}
                   className={
                     'rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800'
@@ -78,7 +87,11 @@ export function view9(scope) {
                 <button
                   type={'submit'}
                   form={'class-editor-form'}
-                  disabled={scope.saving}
+                  disabled={
+                    scope.saving ||
+                    scope.directionBusy ||
+                    (scope.formKind === 'group' && scope.newDirectionOpen)
+                  }
                   className={
                     'rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60'
                   }

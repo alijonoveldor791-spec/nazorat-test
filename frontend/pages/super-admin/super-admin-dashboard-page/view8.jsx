@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 
 import { RefreshCw } from '../../../components/icons.js';
 import { AdminShell } from '../../../components/layout/admin-shell.js';
@@ -14,7 +15,8 @@ export function view8(scope) {
         scope.stats?.updatedAt ? `Yangilangan vaqt: ${formatDateTime(scope.stats.updatedAt)}` : undefined
       }
       actions={
-        <button
+        <ActionButton
+          loadingLabel={'Yuklanmoqda...'}
           type={'button'}
           onClick={() => scope.loadData()}
           className={
@@ -23,7 +25,7 @@ export function view8(scope) {
         >
           {<RefreshCw className={'h-3.5 w-3.5'} />}
           {<span>{'Yangilash'}</span>}
-        </button>
+        </ActionButton>
       }
     >
       {view7(scope)}

@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 import { LoadingState } from '../../../components/ui/loading-state.jsx';
 import { Fragment } from 'react';
 import { FilePlus2 } from '../../../components/icons.js';
@@ -17,16 +18,18 @@ export function view12(scope) {
       title={'Testlar'}
       subtitle={'Savollarni tayyorlang, sinflarni biriktiring va vaqtni belgilang.'}
       actions={
-        <button
-          type={'button'}
-          onClick={() => scope.navigate('/oqituvchi/test-tahrir')}
-          className={
-            'inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 whitespace-nowrap shrink-0'
-          }
-        >
-          {<FilePlus2 className={'h-4 w-4'} />}
-          {<span>{'Yangi test'}</span>}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type={'button'}
+            onClick={() => scope.navigate('/oqituvchi/test-tahrir')}
+            className={
+              'inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 whitespace-nowrap shrink-0'
+            }
+          >
+            {<FilePlus2 className={'h-4 w-4'} />}
+            {<span>{'Yangi test'}</span>}
+          </button>
+        </div>
       }
     >
       {
@@ -53,13 +56,15 @@ export function view12(scope) {
       {
         <Modal
           open={Boolean(scope.assignTestItem)}
-          onClose={() => scope.setAssignTestItem(null)}
+          busy={scope.assigning}
+          onClose={() => !scope.assigning && scope.setAssignTestItem(null)}
           title={'Sinf yoki guruh biriktirish'}
           footer={
             <Fragment>
               {
                 <button
                   type={'button'}
+                  disabled={scope.assigning}
                   onClick={() => scope.setAssignTestItem(null)}
                   className={
                     'rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 dark:border-slate-700 dark:text-slate-200'
@@ -69,7 +74,9 @@ export function view12(scope) {
                 </button>
               }
               {
-                <button
+                <ActionButton
+                  loading={scope.assigning}
+                  loadingLabel="Biriktirilmoqda..."
                   type={'submit'}
                   form={'assign-test-form'}
                   className={
@@ -77,7 +84,7 @@ export function view12(scope) {
                   }
                 >
                   {'Biriktirish'}
-                </button>
+                </ActionButton>
               }
             </Fragment>
           }

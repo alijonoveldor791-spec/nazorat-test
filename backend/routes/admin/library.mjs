@@ -7,13 +7,20 @@ import * as policy from '../../services/bank-policy-service.mjs';
 import { exportDocument } from '../../services/test-document-service.mjs';
 import { publishLibrary } from '../../services/library-online-service.mjs';
 import { generateVariants } from '../../services/variant-generator-service.mjs';
+import { composeBlock } from '../../services/block-compose-service.mjs';
+import { importLibraryTest } from '../../services/library-import-service.mjs';
 export const routes = [
+  route('POST', '/admin/library/import', async ({ body }) => importLibraryTest(await body()), 201),
+  route('POST', '/admin/library/block-compose', async ({ body }) => composeBlock(await body())),
   route('POST', '/admin/tests/:id/variants', async ({ params, body }) =>
     generateVariants(params.id, await body())
   ),
   route('GET', '/admin/topics', () => topics.listTopics()),
   route('POST', '/admin/topics', async ({ body }) => topics.createTopic(await body()), 201),
   route('GET', '/admin/topics/:id', ({ params }) => topics.findTopic(params.id)),
+  route('DELETE', '/admin/topics/:id', async ({ params, body }) =>
+    topics.deleteTopic(params.id, await body())
+  ),
   route('POST', '/admin/topics/:id/import', async ({ params, body }) =>
     topics.appendQuestions(params.id, await body())
   ),

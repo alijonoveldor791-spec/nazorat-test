@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 import { Fragment } from 'react';
 import { Link } from '../../../lib/navigation.js';
 import {
@@ -29,7 +30,8 @@ export function view8(scope, test) {
         </Link>
       }
       {
-        <button
+        <ActionButton
+          loadingLabel={'Yangilanmoqda...'}
           type={'button'}
           onClick={() => scope.handleToggle(test.id)}
           className={
@@ -47,7 +49,7 @@ export function view8(scope, test) {
               {<span>{'Faollashtirish'}</span>}
             </Fragment>
           )}
-        </button>
+        </ActionButton>
       }
       {
         <button
@@ -63,7 +65,8 @@ export function view8(scope, test) {
         </button>
       }
       {
-        <button
+        <ActionButton
+          loadingLabel={'Nusxa yaratilmoqda...'}
           type={'button'}
           onClick={() => scope.handleDuplicate(test.id)}
           title={'Nusxa olish'}
@@ -73,10 +76,11 @@ export function view8(scope, test) {
         >
           {<Copy className={'h-3.5 w-3.5'} />}
           {<span>{'Nusxa'}</span>}
-        </button>
+        </ActionButton>
       }
       {
-        <button
+        <ActionButton
+          loadingLabel={'Tayyorlanmoqda...'}
           type={'button'}
           onClick={() => scope.handleExportAiken(test.id)}
           title={'Aiken .txt eksport'}
@@ -86,7 +90,7 @@ export function view8(scope, test) {
         >
           {<Download className={'h-3.5 w-3.5'} />}
           {<span>{'Aiken'}</span>}
-        </button>
+        </ActionButton>
       }
       {
         <button

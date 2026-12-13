@@ -1,5 +1,4 @@
 // API so'rovlari, sessiya tokeni, xatolar va serverdan chiqishni boshqaradi.
-import { isPagedCollection, loadCollectionPages } from './collection-pages.js';
 const TOKEN_KEY = 'nazorat-token';
 export class ApiError extends Error {
   status;
@@ -33,7 +32,8 @@ export function clearToken() {
   }
 }
 export async function api(path, options = {}) {
-  if (isPagedCollection(path, options)) return loadCollectionPages(path, options, requestApi);
+  // Server ro'yxatni to'liq o'qib keyin kesadi; avtomatik sahifalash uni takror yuklatadi.
+  // Aniq page parametri yuborilgan so'rovlar server sahifalashidan foydalanadi.
   return requestApi(path, options);
 }
 async function requestApi(path, options = {}) {
@@ -47,6 +47,7 @@ async function requestApi(path, options = {}) {
   }
   const controller = new AbortController();
   const abort = () => controller.abort();
+  if (fetchOptions.signal?.aborted) controller.abort();
   fetchOptions.signal?.addEventListener('abort', abort, {
     once: true,
   });

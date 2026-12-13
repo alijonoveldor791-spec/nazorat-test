@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 
 import { Archive, Edit3 } from '../../../components/icons.js';
 export function view18(scope, q) {
@@ -17,7 +18,8 @@ export function view18(scope, q) {
         </button>
       }
       {
-        <button
+        <ActionButton
+          loadingLabel={'Yangilanmoqda...'}
           type={'button'}
           onClick={() => scope.handleToggleArchiveQuestion(q)}
           className={
@@ -26,7 +28,7 @@ export function view18(scope, q) {
         >
           {<Archive className={'h-3 w-3'} />}
           {<span>{q.archived ? 'Tiklash' : 'Arxivlash'}</span>}
-        </button>
+        </ActionButton>
       }
     </div>
   );

@@ -1,4 +1,5 @@
 // Sahifaning holati, hodisalari yoki natijaviy ko'rinishini tayyorlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 
 import { RefreshCw } from '../../../components/icons.js';
 import { AdminShell } from '../../../components/layout/admin-shell.js';
@@ -14,7 +15,8 @@ export function usePart1(scope) {
         title={'Umumiy test banki'}
         subtitle={'Tarif va maktab istisnolarini hamda tayyor testlar moderatsiyasini boshqaring.'}
         actions={
-          <button
+          <ActionButton
+            loadingLabel={'Yuklanmoqda...'}
             type={'button'}
             onClick={scope.loadData}
             className={
@@ -23,7 +25,7 @@ export function usePart1(scope) {
           >
             {<RefreshCw className={'h-3.5 w-3.5'} />}
             {<span>{'Yangilash'}</span>}
-          </button>
+          </ActionButton>
         }
       >
         {

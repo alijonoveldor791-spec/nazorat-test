@@ -64,6 +64,21 @@ export function view14(scope) {
           danger={true}
         />
       }
+      <ConfirmDialog
+        open={Boolean(scope.bulkTargets)}
+        onClose={() => scope.setBulkTargets(null)}
+        onConfirm={scope.handleBulkDelete}
+        loading={scope.bulkBusy}
+        title={"Natijalarni ommaviy o'chirish"}
+        message={`${scope.bulkTargets?.length || 0} ta natijaning ballari va javoblari o'chiriladi. O'quvchilar: ${
+          scope.bulkTargets
+            ?.slice(0, 5)
+            .map((row) => `${row.surname || ''} ${row.name || ''}`.trim())
+            .join(', ') || ''
+        }${(scope.bulkTargets?.length || 0) > 5 ? ' va boshqalar' : ''}. Davom etasizmi?${scope.bulkBusy ? ` Jarayon: ${scope.bulkProgress}` : ''}`}
+        confirmLabel="O'chirish"
+        danger
+      />
     </AdminShell>
   );
 }

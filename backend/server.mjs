@@ -1,9 +1,11 @@
 // Public papkasidagi statik sahifalar va mavjud API uchun lokal HTTP server.
 import { createServer } from 'node:http';
 import { randomBytes } from 'node:crypto';
-import { readFile, stat } from 'node:fs/promises';
+import { stat } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { Readable } from 'node:stream';
+import { proxyIp } from './lib/proxy-ip.mjs';
+import { sendStatic } from './lib/static-response.mjs';
 import { router } from './router.mjs';
 import { initializeLocalStorage } from './repositories/storage-provider.mjs';
 
@@ -18,14 +20,22 @@ if (process.env.NETLIFY !== 'true' && process.env.NODE_ENV !== 'production') {
   process.env.NAZORAT_LOCAL_MEMORY = 'true';
 }
 
+const SELF_HOSTED = process.env.NAZORAT_SELF_HOSTED === 'true';
+if (SELF_HOSTED) {
+  if (!process.env.NAZORAT_LOCAL_DATA) throw new Error('NAZORAT_LOCAL_DATA majburiy.');
+  for (const key of ['TOKEN_SECRET', 'ADMIN_SESSION_SECRET', 'TEST_CODE_ENCRYPTION_KEY']) {
+    if (!process.env[key] || process.env[key].length < 32) throw new Error(`${key}: kamida 32 belgi kerak.`);
+  }
+}
 if (!process.env.TOKEN_SECRET || process.env.TOKEN_SECRET.length < 32) {
   process.env.TOKEN_SECRET = randomBytes(32).toString('hex');
 }
 
-await initializeLocalStorage(process.env.NAZORAT_LOCAL_DATA);
+const LOCAL_STORAGE = await initializeLocalStorage(process.env.NAZORAT_LOCAL_DATA);
 
-const PORT = 3000;
-const HOST = process.env.NAZORAT_LOCAL_DATA ? '127.0.0.1' : '0.0.0.0';
+const PORT = Number(process.env.PORT || 3000);
+if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) throw new Error('PORT yaroqsiz.');
+const HOST = SELF_HOSTED || process.env.NAZORAT_LOCAL_DATA ? '127.0.0.1' : '0.0.0.0';
 const DIST_DIR = resolve(process.cwd(), 'public');
 
 const MIME_TYPES = {
@@ -77,7 +87,7 @@ async function sendWebResponse(res, response) {
   res.end(buffer);
 }
 
-async function serveDist(pathname, res) {
+async function serveDist(pathname, req, res) {
   let cleanPath;
   try {
     cleanPath = decodeURIComponent(pathname.split('?')[0]);
@@ -94,18 +104,18 @@ async function serveDist(pathname, res) {
     return;
   }
   try {
-    const info = await stat(target);
-    if (info.isDirectory()) target = resolve(target, 'index.html');
-    const data = await readFile(target);
+    let info = await stat(target);
+    if (info.isDirectory()) {
+      target = resolve(target, 'index.html');
+      info = await stat(target);
+    }
     const contentType = MIME_TYPES[extname(target).toLowerCase()] || 'application/octet-stream';
-    res.writeHead(200, { 'Content-Type': contentType });
-    res.end(data);
+    await sendStatic(req, res, target, info, contentType);
   } catch {
     try {
       if (extname(target)) throw new Error('Sahifa topilmadi.');
-      const indexHtml = await readFile(target + '.html');
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end(indexHtml);
+      const htmlTarget = target + '.html';
+      await sendStatic(req, res, htmlTarget, await stat(htmlTarget), 'text/html; charset=utf-8');
     } catch {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Not Found');
@@ -114,15 +124,24 @@ async function serveDist(pathname, res) {
 }
 
 const server = createServer(async (req, res) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  res.setHeader(
+    'Content-Security-Policy',
+    "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+  );
   try {
     const pathname = (req.url || '/').split('?')[0];
     if (pathname.startsWith('/api/') || pathname.startsWith('/.netlify/functions/api')) {
-      const ip = req.socket?.remoteAddress || '127.0.0.1';
+      const remote = req.socket?.remoteAddress || '127.0.0.1';
+      const ip = proxyIp(remote, req.headers, SELF_HOSTED, process.env.NAZORAT_PROXY);
       const response = await router(toWebRequest(req), { ip });
       await sendWebResponse(res, response);
       return;
     }
-    await serveDist(pathname, res);
+    await serveDist(pathname, req, res);
   } catch (error) {
     console.error('Server error:', error);
     if (!res.headersSent) res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -133,3 +152,10 @@ const server = createServer(async (req, res) => {
 server.listen(PORT, HOST, () => {
   console.log(`Nazorat: http://localhost:${PORT} (public va API)`);
 });
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.once(signal, () =>
+    server.close(async () => {
+      await LOCAL_STORAGE?.close();
+    })
+  );
+}

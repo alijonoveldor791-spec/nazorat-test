@@ -1,4 +1,5 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 
 export function view21(scope) {
   return (
@@ -16,7 +17,8 @@ export function view21(scope) {
         />
       }
       {
-        <button
+        <ActionButton
+          loadingLabel={'Tayyorlanmoqda...'}
           type={'button'}
           disabled={scope.importBusy}
           onClick={scope.handlePreviewImportWord}
@@ -25,7 +27,7 @@ export function view21(scope) {
           }
         >
           {scope.importBusy ? 'Tahlil...' : 'Word faylni tahlil qilish'}
-        </button>
+        </ActionButton>
       }
       {
         <button

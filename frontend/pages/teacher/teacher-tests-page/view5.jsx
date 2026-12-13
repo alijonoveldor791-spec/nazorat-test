@@ -1,11 +1,13 @@
 // Sahifaning alohida ko'rinish qismini DOM elementlari sifatida tasvirlaydi.
+import { ActionButton } from '../../../components/ui/action-button.jsx';
 import { Fragment } from 'react';
 import { Check, Copy } from '../../../components/icons.js';
 export function view5(scope, test) {
   return (
     <div className={'flex flex-wrap items-center gap-1.5'}>
       {
-        <button
+        <ActionButton
+          loadingLabel={'Nusxalanmoqda...'}
           type={'button'}
           onClick={() => scope.handleCopyCode(test)}
           className={
@@ -23,10 +25,11 @@ export function view5(scope, test) {
               {<span>{'Nusxalash'}</span>}
             </Fragment>
           )}
-        </button>
+        </ActionButton>
       }
       {test.testCode.state === 'inactive' && (
-        <button
+        <ActionButton
+          loadingLabel={'Yangilanmoqda...'}
           type={'button'}
           onClick={() => scope.handleCodeAction(test, 'activate')}
           className={
@@ -34,7 +37,7 @@ export function view5(scope, test) {
           }
         >
           {'Faollashtirish'}
-        </button>
+        </ActionButton>
       )}
       {test.testCode.state !== 'revoked' ? (
         <button

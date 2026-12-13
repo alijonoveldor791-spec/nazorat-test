@@ -37,6 +37,23 @@ export async function testCodeFor(test) {
   });
   return view(test, registry.tests[test.id]);
 }
+export async function testCodesFor(tests) {
+  const eligible = tests.filter((test) => test.schoolId && currentAccess()?.role === 'school_admin');
+  if (!eligible.length) return new Map();
+  const schoolId = schoolContext(eligible[0]);
+  for (const test of eligible) schoolContext(test);
+  let registry = requireRegistryKey(await codes.find(schoolId));
+  if (eligible.some((test) => !registry?.tests[test.id])) {
+    registry = await codes.update(schoolId, (old) => {
+      const row = requireRegistryKey(old) || emptyRegistry(schoolId);
+      for (const test of eligible) {
+        if (!row.tests[test.id]) row.tests[test.id] = allocateCode(row, schoolId, test.id);
+      }
+      return row;
+    });
+  }
+  return new Map(eligible.map((test) => [test.id, view(test, registry.tests[test.id])]));
+}
 export async function changeTestCode(id, d, ip) {
   requireRole(currentAccess(), ['school_admin']);
   const test = await tests.find(id);

@@ -42,6 +42,18 @@ export function LibraryWorkspace({ scope }) {
     setQuarterFilter: (value) => update({ quarter: value || 'all' }),
   };
   const topicScope = selectedScope;
+  const quarterTests = scope.filteredSavedTests.filter((test) => {
+    if (quarter === 'all') return true;
+    const quarters = [
+      ...(test.libraryQuarters || []),
+      ...(test.composition?.topics || []).map((row) => row.quarter),
+    ]
+      .map(Number)
+      .filter((value) => [1, 2, 3, 4].includes(value));
+    return quarter ? quarters.includes(quarter) : !quarters.length;
+  });
+  const quarterPages = Math.max(1, Math.ceil(quarterTests.length / scope.testPageSize));
+  const quarterPage = Math.min(scope.testPage, quarterPages);
   return (
     <div className="space-y-6">
       <LibraryOverview topics={scope.topics} tests={scope.tests} loading={scope.loading} compact />
@@ -114,7 +126,7 @@ export function LibraryWorkspace({ scope }) {
               <button
                 type="button"
                 onClick={() => {
-                  scope.setNtQuarter(quarter === 'all' ? 1 : quarter || 1);
+                  scope.setNtQuarter(quarter === 'all' ? 0 : quarter);
                   scope.setNewTopicOpen(true);
                 }}
               >
@@ -126,6 +138,17 @@ export function LibraryWorkspace({ scope }) {
             {view4(topicScope)}
             <aside className="lg:col-span-5">{view7(scope)}</aside>
           </div>
+          {view12({
+            ...selectedScope,
+            savedTestsTitle: 'Chorakdagi saqlangan testlar',
+            filteredSavedTests: quarterTests,
+            pagedSavedTests: quarterTests.slice(
+              (quarterPage - 1) * scope.testPageSize,
+              quarterPage * scope.testPageSize
+            ),
+            savedPages: quarterPages,
+            currentSavedPage: quarterPage,
+          })}
         </div>
       )}
     </div>

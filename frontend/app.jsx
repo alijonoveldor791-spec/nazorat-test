@@ -79,12 +79,16 @@ const TeacherTestsPage = lazy(() =>
     default: module.TeacherTestsPage,
   }))
 );
+const TeacherBlockPage = lazy(() =>
+  import('./pages/teacher/teacher-block-page.jsx').then((module) => ({ default: module.TeacherBlockPage }))
+);
 export function App() {
   const location = useLocation();
   useRouteEffects();
   return (
     <Suspense fallback={<LoadingState />}>
       <Routes>
+        <Route path="/oqituvchi/blok-test" element={<TeacherBlockPage />} />
         <Route path="/eski-testlar.html" element={<LegacyTestsPage key={location.pathname} />} />
         <Route path="/eski-testlar" element={<LegacyTestsPage key={location.pathname} />} />
         <Route path="/eski-testlar/" element={<LegacyTestsPage key={location.pathname} />} />
