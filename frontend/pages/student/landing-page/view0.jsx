@@ -28,7 +28,7 @@ export function view0(scope) {
           className={'mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300'}
         >
           {
-            "Ro'yxatdan o'ting yoki hisobingizga kiring. So'ng maktab IDsi va 6 raqamli test kodi orqali testni tanlang. Taymer faqat test boshlanganda ishga tushadi."
+            "Maktab IDsi va 6 raqamli test kodi bilan ro'yxatdan o'tmasdan testga kiring. Taymer faqat savollarni boshlaganingizda ishga tushadi, javoblaringiz esa oflayn holatda ham saqlanadi."
           }
         </p>
       }
@@ -36,30 +36,30 @@ export function view0(scope) {
         <div className={'mt-8 flex flex-wrap items-center gap-4'}>
           {
             <Link
-              to={'/test-kirish?auth=register'}
+              to={'/test-kirish'}
               className={
                 'inline-flex items-center gap-2.5 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600'
               }
             >
-              {<span>{"Ro'yxatdan o'tish"}</span>}
+              {<span>{"Testga o'tish"}</span>}
               {<ArrowRight className={'h-4 w-4'} />}
             </Link>
           }
           {
             <Link
-              to={'/test-kirish'}
+              to={'/oqituvchi/kirish'}
               className={
                 'inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
               }
             >
-              {'Kirish'}
+              {"O'qituvchi kabineti"}
             </Link>
           }
         </div>
       }
       {
         <p className={'mt-4 text-xs text-slate-500 dark:text-slate-400'}>
-          {'Shaxsiy hisob bilan kirish · Natija serverda hisoblanadi'}
+          {"O'quvchi uchun login va parol talab qilinmaydi \u00B7 Natija serverda hisoblanadi"}
         </p>
       }
     </div>

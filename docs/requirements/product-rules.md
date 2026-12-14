@@ -12,7 +12,7 @@ Har banddagi **Joriy holat** — `Koddagi joriy xatti-harakat`; **Muammo** — s
 | --- | --- | --- | --- |
 | T01 | Tasdiqlangan talab | Mahsulot rollari bosh admin, maktab admini, o'quvchi. | O'quvchi admin APIga, maktab admini begona maktabga kira olmaydi. |
 | T02 | Tasdiqlangan talab | Har maktabning doimiy noyob IDsi bor. Ichki UUID va ko'rsatiladigan `public_school_id` saqlanadi. | Nom o'zgarishi, retry va arxivlash IDni almashtirmaydi yoki qayta bermaydi. |
-| T03 | 2026-12-14 yangi foydalanuvchi talabi | O'quvchi avval ro'yxatdan o'tadi yoki login-parol/Google orqali kiradi; keyin maktab IDsi + umumiy 6 raqamli test kodi + sinf. Shaxsiy kirish kodi talab qilinmaydi. | Student hisoblari adminlardan ajratilgan; yangi urinish limiti hisobga bog'langan. [Amalga oshirish va Google sozlash](../implementation/student-accounts.md). |
+| T03 | Tasdiqlangan talab | O'quvchiga profil, login, parol yoki shaxsiy kirish kodi yaratilmaydi. Maktab IDsi + barcha qatnashchilarga umumiy 6 raqamli test kodi + sinf + ism-familiya bilan kiriladi. | Rosterli/rostersiz sinf bir xil kiradi; admin o'qishi/saqlashi ham yangi shaxsiy kod yaratmaydi. |
 | T04 | Tasdiqlangan talab | Taymer faqat yakuniy "Testni boshlash" serverda qabul qilinganda boshlanadi. | Resolve, sinf/ism va tasdiqlash ekranigacha urinish yaratilmaydi. |
 | T05 | Tasdiqlangan talab | Javob kaliti startda berilmaydi; baholash va muddat serverda tekshiriladi. | Start DTOda `answer` yo'q; mijoz balli/soati ruxsat dalili emas. |
 | T06 | Tasdiqlangan talab | Muddatdan keyin faqat avval serverga yetgan javoblar baholanadi; draft versiyasi, brauzer egaligi va bitta natija saqlanadi. | Kech draft bahoni o'zgartirmaydi; stale draft yangisini bosmaydi; takror submit bir natija beradi. |

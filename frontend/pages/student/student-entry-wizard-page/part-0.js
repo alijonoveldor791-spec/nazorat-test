@@ -3,9 +3,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from '../../../lib/navigation.js';
 import { api } from '../../../lib/api.js';
 import { getBrowserKey } from '../../../lib/attempt-storage.js';
-import { useStudentAccount } from '../../../components/student/student-account-gate.jsx';
 export function usePart0(scope) {
-  const account = useStudentAccount();
   [scope.params] = useSearchParams();
   scope.navigate = useNavigate();
   [scope.step, scope.setStep] = useState(1);
@@ -13,8 +11,8 @@ export function usePart0(scope) {
   [scope.testCode, scope.setTestCode] = useState(() => scope.params.get('code') || '');
   [scope.resolved, scope.setResolved] = useState(null);
   [scope.classId, scope.setClassId] = useState('');
-  [scope.name, scope.setName] = useState(account?.name || '');
-  [scope.surname, scope.setSurname] = useState(account?.surname || '');
+  [scope.name, scope.setName] = useState('');
+  [scope.surname, scope.setSurname] = useState('');
   [scope.busy, scope.setBusy] = useState(false);
   [scope.error, scope.setError] = useState('');
   [scope.confirmOverwrite, scope.setConfirmOverwrite] = useState(false);

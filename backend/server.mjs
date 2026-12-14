@@ -78,8 +78,6 @@ async function sendWebResponse(res, response) {
   response.headers.forEach((value, key) => {
     headers[key] = value;
   });
-  const cookies = response.headers.getSetCookie();
-  if (cookies.length) headers['set-cookie'] = cookies;
   res.writeHead(response.status, headers);
   if (!response.body) {
     res.end();

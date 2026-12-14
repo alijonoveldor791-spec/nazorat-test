@@ -3,7 +3,11 @@ import { createElement as el } from 'react';
 import { Link } from '../../lib/navigation.js';
 import { Moon, Sun } from '../icons.js';
 import { useTheme } from '../theme-context.jsx';
-export function PublicHeader({ ctaLabel = 'Kirish', ctaTo = '/test-kirish', showThemeToggle = false }) {
+export function PublicHeader({
+  ctaLabel = "Testga o'tish",
+  ctaTo = '/test-kirish',
+  showThemeToggle = false,
+}) {
   const { theme, toggleTheme } = useTheme();
   const themeLabel = theme === 'dark' ? "Kunduzgi rejimga o'tish" : "Tungi rejimga o'tish";
   return (
@@ -13,11 +17,7 @@ export function PublicHeader({ ctaLabel = 'Kirish', ctaTo = '/test-kirish', show
       }
     >
       {
-        <div
-          className={
-            'mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 md:flex-nowrap'
-          }
-        >
+        <div className={'mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-3.5 sm:px-6'}>
           {
             <Link
               to={'/'}
@@ -79,14 +79,6 @@ export function PublicHeader({ ctaLabel = 'Kirish', ctaTo = '/test-kirish', show
           }
           {
             <div className={'flex items-center gap-2 shrink-0'}>
-              {ctaTo === '/test-kirish' && (
-                <Link
-                  to="/test-kirish?auth=register"
-                  className="rounded-lg border border-slate-300 px-2 py-2 text-xs font-semibold sm:text-sm dark:border-slate-700"
-                >
-                  Ro'yxatdan o'tish
-                </Link>
-              )}
               {showThemeToggle && (
                 <button
                   type={'button'}

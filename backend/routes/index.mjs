@@ -12,9 +12,7 @@ import { routes as settings } from './admin/settings.mjs';
 import { routes as schools } from './admin/schools.mjs';
 import { routes as schoolEntry } from './public/school-entry.mjs';
 import { routes as library } from './admin/library.mjs';
-import { routes as studentAuth } from './public/student-auth.mjs';
 export const routes = [
-  ...studentAuth,
   ...library,
   ...schools,
   ...schoolEntry,

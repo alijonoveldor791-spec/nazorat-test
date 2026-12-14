@@ -22,7 +22,7 @@ export function view3(scope) {
           {
             <p className={'mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300'}>
               {
-                "Avval ro'yxatdan o'ting yoki hisobingizga kiring. Keyin o'qituvchingiz bergan maktab IDsini (masalan, SK-1001) va 6 raqamli test kodini kiriting."
+                "O'qituvchingiz bergan maktab identifikatori (masalan, SK-1001) va 6 raqamli umumiy kodni kiriting."
               }
             </p>
           }
