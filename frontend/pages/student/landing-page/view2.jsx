@@ -12,7 +12,11 @@ export function view2(scope) {
               {'4 qadam'}
             </p>
           }
-          {<p className={'mt-1 text-sm text-slate-500 dark:text-slate-400'}>{'Akkauntsiz tezkor kirish'}</p>}
+          {
+            <p className={'mt-1 text-sm text-slate-500 dark:text-slate-400'}>
+              {'Hisobdan keyin testga kirish'}
+            </p>
+          }
         </div>
       }
       {

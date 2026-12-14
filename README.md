@@ -1,5 +1,7 @@
 # Nazorat
 
+2026-12-14: O'quvchi kirishi Ro'yxatdan o'tish/Kirish bilan boshlanadi. [Hisoblar va Google OAuth sozlash](docs/implementation/student-accounts.md).
+
 Frontend React/JSX va React Router'da; Vite faqat public/app/ bundlelarini yaratadi. Mavjud CSS/assets/vendor saqlanadi. Jarayon: [React migratsiyasi](docs/frontend-react-migration.md); [tekshiruvlar va qolgan mezonlar](docs/implementation/react-migration-validation.md).
 
 Lokal ishga tushirish: `npm install`, `npm run build`, `npm run dev`, so'ng `http://localhost:3000`. Frontend o'zgarishlarini kuzatish uchun ikkinchi terminalda `npm run dev:frontend`. `npm run check` tuzilma va build manifestini tekshiradi; `npm run build` Vite bundle yaratib check bajaradi. Netlify publish: `public`, functions: `backend/functions`.

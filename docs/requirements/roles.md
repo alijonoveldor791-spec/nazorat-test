@@ -1,6 +1,8 @@
 # Rollar va vakolatlar
 
-## Joriy vakolatlar jadvali (2026-11-03)
+## Vakolatlar jadvali (2026-11-03; student yangilanishi 2026-12-14)
+
+2026-12-14: o'quvchi avval shaxsiy hisob yoki Google orqali kiradi; quyidagi eski akkauntsiz/profilsiz bandlar [yangi foydalanuvchi talabi](../implementation/student-accounts.md) bilan almashtirildi. O'qituvchi/bosh admin vakolatlari saqlanadi.
 
 Yagona talab manbai: [mahsulot qoidalari](product-rules.md). Har satrning joriy xatti-harakati [E01–E03, E07, E09, E16 dalillarida](product-evidence.md) tekshirilgan. Tavsiya va ochiq vakolatlar kodda bajarilgan deb olinmaydi.
 

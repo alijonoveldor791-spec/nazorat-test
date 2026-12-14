@@ -9,14 +9,16 @@ import { getBrowserKey, saveAttempt } from '../../../lib/attempt-storage.js';
 import { view2 } from './view2.jsx';
 import { TestRunnerPage } from '../test-runner-page.js';
 import { requestExamFullscreen, openExam } from '../exam-entry.js';
+import { useStudentAccount } from '../../../components/student/student-account-gate.jsx';
 export function usePart0(scope) {
+  const account = useStudentAccount();
   scope.navigate = useNavigate();
   [scope.classes, scope.setClasses] = useState([]);
   [scope.selectedClass, scope.setSelectedClass] = useState('');
   [scope.tests, scope.setTests] = useState([]);
   [scope.selectedTest, scope.setSelectedTest] = useState('');
-  [scope.name, scope.setName] = useState('');
-  [scope.surname, scope.setSurname] = useState('');
+  [scope.name, scope.setName] = useState(account?.name || '');
+  [scope.surname, scope.setSurname] = useState(account?.surname || '');
   [scope.accessCode, scope.setAccessCode] = useState('');
   [scope.loading, scope.setLoading] = useState(true);
   [scope.busy, scope.setBusy] = useState(false);

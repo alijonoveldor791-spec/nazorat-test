@@ -16,7 +16,7 @@ const reject = async (ip) => {
   await limit('school-entry-invalid', ip, 120);
   fail('Maktab IDsi yoki test kodi mos emas, yoxud test hozir ochiq emas.', 403);
 };
-async function withEntry(payload, ip, action) {
+async function withEntry(payload, ip, action, account = null) {
   await checkLimit('school-entry-invalid', ip, 120);
   let code;
   try {
@@ -37,7 +37,7 @@ async function withEntry(payload, ip, action) {
   const school = schoolId ? await schools.find(schoolId) : null;
   if (!school || school.public_school_id !== code || (school.status || 'active') !== 'active')
     return reject(ip);
-  return runWithAccess({ role: 'school_student', schoolId }, async () => {
+  return runWithAccess({ role: 'school_student', schoolId, studentAccount: account }, async () => {
     const registry = await codes.find(schoolId);
     if (!registry || registry.keyId !== codeKeyId()) return reject(ip);
     const testId = registry.reserved[codeDigest(schoolId, payload.testCode)];
@@ -70,5 +70,5 @@ export const resolveSchoolEntry = (payload, ip) =>
       direction: row.direction || '',
     })),
   }));
-export const startSchoolEntry = (payload, ip) =>
-  withEntry(payload, ip, (school, test) => startAttempt(test.id, payload, ip));
+export const startSchoolEntry = (payload, ip, account) =>
+  withEntry(payload, ip, (school, test) => startAttempt(test.id, payload, ip), account);

@@ -17,6 +17,7 @@ import { codeMatches } from '../lib/student-code.mjs';
 import { currentAccess } from '../lib/access-context.mjs';
 
 async function identity(payload, test) {
+  const account = currentAccess()?.studentAccount;
   const cls = test.classIds.includes(payload.classId) ? await getClass(payload.classId) : null;
   if (!cls || !test.classIds.includes(cls.id)) fail('Bu test sinfingizga biriktirilmagan.', 403);
   let person;
@@ -29,19 +30,22 @@ async function identity(payload, test) {
       name: string(payload.name, 'Ism', 60),
       surname: string(payload.surname, 'Familiya', 60),
     };
-  const key = hash(
-    test.id +
-      '|' +
-      cls.id +
-      '|' +
-      norm(person.surname + ' ' + person.name) +
-      (currentAccess()?.role === 'school_student' ? '|' + payload.browserKey : '')
-  );
+  const key = account
+    ? hash(test.id + '|' + cls.id + '|student:' + account.id)
+    : hash(
+        test.id +
+          '|' +
+          cls.id +
+          '|' +
+          norm(person.surname + ' ' + person.name) +
+          (currentAccess()?.role === 'school_student' ? '|' + payload.browserKey : '')
+      );
   return {
     key,
     classId: cls.id,
     grade: cls.name,
     studentId: person.id,
+    ...(account ? { studentAccountId: account.id } : {}),
     name: person.name,
     surname: person.surname,
   };
