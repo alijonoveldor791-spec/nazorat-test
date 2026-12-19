@@ -19,21 +19,24 @@ try {
 
     $localUrl = 'http://127.0.0.1:3000'
     $ready = $false
+    $readinessError = 'Bosh sahifa hali tekshirilmadi.'
     $deadline = (Get-Date).AddSeconds(45)
     Write-Host "Baza va platforma tayyor bo'lishi kutilmoqda..."
     while ((Get-Date) -lt $deadline) {
         try {
             $response = Invoke-WebRequest -Uri $localUrl -UseBasicParsing -TimeoutSec 2
             $bundle = [regex]::Match($response.Content, '/app/[^"''\s]+\.js')
+            $readinessError = "Bosh sahifada JS bundle havolasi topilmadi (HTTP $($response.StatusCode))."
             if ($response.StatusCode -eq 200 -and $bundle.Success) {
+                $readinessError = "JS bundle yuklanmadi: $($bundle.Value)."
                 $asset = Invoke-WebRequest -Uri ($localUrl + $bundle.Value) -UseBasicParsing -TimeoutSec 2
                 if ($asset.StatusCode -eq 200) { $ready = $true; break }
             }
-        } catch { }
+        } catch { $readinessError = $_.Exception.Message }
         Start-Sleep -Seconds 1
     }
     if (-not $ready) {
-        throw "Platforma tayyor bo'lmadi. .local/hosting/backend.log ni tekshiring; bundle bo'lmasa npm run build bajaring."
+        throw "Platforma tayyor bo'lmadi: $readinessError .local/hosting/backend.log ni tekshiring; bundle bo'lmasa npm.cmd run build bajaring."
     }
     Write-Host "Baza va platforma tayyor: $localUrl"
 
